@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de matemáticas a la IA</title>
+<meta name="claude:search" content="Mapa interactivo y bilingüe (español e inglés) de una ruta para aprender matemáticas desde los tipos de números hasta la estadística y la matemática de la inteligencia artificial. Cada tema es una estación dentro de ocho fases; al tocarla se ven objetivos, prerrequisitos, horas y para qué sirve, y se marca el progreso. Estilo de mapa topográfico con rutas magenta, como un árbol de habilidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#142a33);--card:light-dark(#fff,#1b3540);--ink:light-dark(#13242e,#e4eef1);--soft:light-dark(#4f626b,#9fb3bb);--brown:light-dark(#a8551b,#e39a5e);--mag:light-dark(#d6127e,#ff5aa8);--rule:light-dark(#ddd6bc,#2b4551)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{padding-block:28px 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.intro{max-width:64ch;margin:0;color:var(--soft)}
+#lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--land);font-weight:700;cursor:pointer;flex:none}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px;align-items:flex-end}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);line-height:1;font-weight:800}
+.stat span{font-size:14px;color:var(--soft)}
+.stat.acc b{color:var(--mag)}
+#sig{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--mag);color:#fff;font-weight:800;cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin:18px 0 10px}
+.key i{display:inline-block;width:22px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--ink);background:var(--card)}
+.key .h i{background:var(--ink)}.key .c i{border-color:var(--mag)}.key .b i{border-style:dashed;border-color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start;padding-bottom:40px}
+#mapa{position:relative;min-height:400px}
+#mapa .msg{padding:24px;background:var(--land);border-radius:18px}
+.zona{position:absolute;left:0;right:0;background:var(--land);border:2px solid color-mix(in srgb,var(--brown) 45%,transparent);border-radius:20px}
+.zona h2{margin:0;padding:14px 16px 0;font-size:18px;line-height:1.2;font-weight:800;color:var(--brown);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.zona h2 small{font-size:14px;font-weight:600;color:var(--soft)}
+#aristas{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#aristas path{fill:none;stroke:var(--brown);stroke-opacity:.25;stroke-width:1.5}
+#aristas path.pre{stroke:var(--mag);stroke-opacity:1;stroke-width:3}
+#aristas path.pos{stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:6 5}
+.n{position:absolute;text-align:left;border-radius:12px;padding:7px 10px;background:var(--card);border:2px solid var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;transition:transform .15s}
+.n:hover{transform:translateY(-2px)}
+.n .i{font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n .t{font-size:15px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.n.bloq{border-style:dashed;border-color:var(--soft)}
+.n.bloq .t{color:var(--soft)}
+.n.curso{border-color:var(--mag);box-shadow:0 0 0 3px color-mix(in srgb,var(--mag) 22%,transparent)}
+.n.hecho{background:var(--ink);border-color:var(--ink);color:var(--land)}
+.n.hecho .i{color:inherit;opacity:.8}
+.n.sel{outline:3px solid var(--mag);outline-offset:3px}
+aside .p{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--land);border:2px solid var(--ink);border-radius:20px;padding:20px}
+.p .f{color:var(--brown);font-weight:700;font-size:15px;margin:0}
+.p h3{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:4px 0 10px;font-weight:800}
+.p h4{font-size:15px;margin:18px 0 6px;font-weight:800}
+.p p{margin:0}
+.p ul{margin:0;padding-left:20px}
+.p li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid var(--soft);color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid var(--rule);background:var(--card);cursor:pointer;font-size:15px;font-weight:600;text-align:left}
+.chip.ok{border-color:var(--ink)}
+.chip.ok::before{content:"✓ ";font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.seg button{min-height:48px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer;font-size:15px;padding:4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--land)}
+.seg button.c[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.proy{margin-top:18px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--brown) 12%,transparent);font-size:15px}
+.proy b{display:block;color:var(--brown)}
+#plegar{display:none}
+.lower{background:var(--land);border-top:2px solid color-mix(in srgb,var(--brown) 45%,transparent);padding-block:40px 56px}
+.lower h2{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.lower .sub{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.fila{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+.barra{height:14px;border-radius:7px;background:var(--rule);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--ink);border-radius:7px}
+.fila .num{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.ritmo{margin-top:26px;padding:16px;border-radius:14px;border:2px solid var(--rule)}
+.ritmo label{font-weight:700;display:block}
+.ritmo input{width:100%;accent-color:var(--mag);height:44px}
+.ritmo .r{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--mag)}
+.ritmo small{color:var(--soft);font-size:14px;display:block}
+.pasos{display:flex;border-radius:12px;overflow:hidden;margin-bottom:16px}
+.pasos div{padding:10px 8px;color:#fff;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.pasos div:nth-child(odd){background:var(--brown)}.pasos div:nth-child(even){background:#13242e}.pasos div:nth-child(4){background:var(--mag)}
+.pasos small{display:block;font-weight:600;opacity:.85}
+ol.desc{margin:0;padding-left:22px}
+ol.desc li{margin-bottom:8px}
+@media(max-width:979px){
+  .grid{grid-template-columns:minmax(0,1fr);padding-bottom:56vh}
+  aside .p{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:52vh;border-radius:20px 20px 0 0;border-width:2px 0 0;padding:16px max(16px,3vw) calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+  aside .p.min{max-height:none}
+  aside .p.min .cuerpo{display:none}
+  #plegar{display:block;float:right;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--rule);background:var(--card);cursor:pointer;font-weight:700;margin-left:10px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.fila{grid-template-columns:minmax(0,1fr) 4em}.fila .barra{grid-column:1/-1;grid-row:2}.pasos small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="in">
+  <div class="top">
+    <div>
+      <h1 id="h1">De los números a la inteligencia artificial</h1>
+      <p class="intro" id="intro">Cargando la ruta…</p>
+    </div>
+    <button id="lang" type="button" aria-label="Switch to English">English</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sTemas">–</b><span id="lTemas">temas</span></div>
+    <div class="stat"><b id="sHoras">–</b><span id="lHoras">horas de estudio</span></div>
+    <div class="stat acc"><b id="sPct">0 %</b><span id="lPct">dominado</span></div>
+    <button id="sig" type="button">Siguiente paso</button>
+  </div>
+  <div class="key" id="key"></div>
+</header>
+
+<div class="in grid">
+  <main><div id="mapa"></div></main>
+  <aside><div class="p" id="panel"></div></aside>
+</div>
+
+<section class="lower">
+  <div class="in cols">
+    <div>
+      <h2 id="tProg">Tu avance por fase</h2>
+      <p class="sub" id="sProg"></p>
+      <div id="filas"></div>
+      <div class="ritmo">
+        <label for="hpw" id="lRitmo">Horas por semana</label>
+        <input type="range" id="hpw" min="2" max="15" step="1" value="5">
+        <div class="r" id="rRitmo"></div>
+        <small id="nRitmo"></small>
+      </div>
+    </div>
+    <div>
+      <h2 id="tSes">Cada tema, en sesiones de 30 minutos</h2>
+      <p class="sub" id="sSes"></p>
+      <div class="pasos" id="pasos"></div>
+      <ol class="desc" id="desc"></ol>
+      <button id="borrar" type="button" class="chip" style="margin-top:20px">Borrar mi progreso</button>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const UI = {
+  es: {
+    otro: 'English', otroAria: 'Switch to English',
+    intro: (n, f) => `${n} estaciones en ${f} fases. Toca una para ver qué aprenderás, qué necesitas antes y para qué te sirve. Avanza cuando domines lo anterior: así los conceptos quedan firmes.`,
+    temas: 'temas', horas: 'horas de estudio', pct: 'dominado', sig: 'Siguiente paso', fin: '¡Ruta completada!',
+    key: [['h', 'Dominado'], ['c', 'Estudiando'], ['', 'Disponible'], ['b', 'Necesita temas anteriores']],
+    fase: 'Fase', h: 'h', opc: 'opcional', taller: 'taller práctico',
+    obj: 'Al terminar podrás decir', para: 'Para qué te sirve', nec: 'Necesitas antes', nada: 'Nada: puedes empezar aquí.',
+    abre: 'Te abre paso a', meta: 'Es una de las metas finales de la ruta.', estado: 'Tu estado',
+    est: ['Pendiente', 'Estudiando', 'Dominado'], proy: 'Proyecto de la fase', plegar: ['Ocultar', 'Ver'],
+    tProg: 'Tu avance por fase', sProg: 'Las barras miden horas dominadas. Puedes alternar entre álgebra lineal, cálculo y probabilidad: mezclar temas ayuda a recordar.',
+    ritmo: 'Horas por semana', meses: (m) => `≈ ${m} meses para terminar`, nota: 'Incluye un 30 % extra para repasos y proyectos. Sin contar temas opcionales.',
+    tSes: 'Cada tema, en sesiones de 30 minutos', sSes: 'El mismo ciclo en cada sesión, basado en lo que la investigación muestra que más acelera el aprendizaje.',
+    pasos: [['Repaso', 5, 'Repaso espaciado: 3 a 5 preguntas de temas anteriores, respondidas sin mirar.'], ['Pregunta', 2, 'Una situación real que despierta la curiosidad antes de la teoría.'], ['Explorar', 5, 'Manipulas un gráfico interactivo y descubres el patrón por ti mismo.'], ['Ejemplo', 7, 'La idea clave y ejemplos resueltos paso a paso.'], ['Práctica', 8, 'Ejercicios con ayudas que se retiran poco a poco y corrección inmediata.'], ['Explícalo', 3, 'Explicas la idea con tus palabras y guardas una tarjeta para repasar.']],
+    min: 'min', borrar: 'Borrar mi progreso', seguro: '¿Seguro? Toca otra vez para borrar',
+    error: 'No se pudo cargar la ruta. Abre esta página con un servidor local desde la raíz del proyecto: python -m http.server 8000 y visita http://localhost:8000/mapa/'
+  },
+  en: {
+    otro: 'Español', otroAria: 'Cambiar a español',
+    intro: (n, f) => `${n} stations in ${f} phases. Tap one to see what you'll learn, what you need first and what it's for. Move on once you've mastered what comes before: that's how ideas stick.`,
+    temas: 'topics', horas: 'study hours', pct: 'mastered', sig: 'Next step', fin: 'Route complete!',
+    key: [['h', 'Mastered'], ['c', 'Studying'], ['', 'Available'], ['b', 'Needs earlier topics']],
+    fase: 'Phase', h: 'h', opc: 'optional', taller: 'hands-on workshop',
+    obj: "When you finish you'll be able to say", para: "What it's for", nec: 'You need first', nada: 'Nothing: you can start here.',
+    abre: 'Opens the way to', meta: 'This is one of the final goals of the route.', estado: 'Your status',
+    est: ['Not started', 'Studying', 'Mastered'], proy: 'Phase project', plegar: ['Hide', 'Show'],
+    tProg: 'Your progress by phase', sProg: 'Bars measure mastered hours. You can alternate between linear algebra, calculus and probability: mixing topics helps memory.',
+    ritmo: 'Hours per week', meses: (m) => `≈ ${m} months to finish`, nota: 'Includes 30% extra for reviews and projects. Optional topics not counted.',
+    tSes: 'Each topic, in 30-minute sessions', sSes: 'The same cycle every session, based on what research shows speeds up learning the most.',
+    pasos: [['Review', 5, 'Spaced review: 3 to 5 questions on earlier topics, answered without looking.'], ['Hook', 2, 'A real situation that sparks curiosity before the theory.'], ['Explore', 5, 'You play with an interactive graph and find the pattern yourself.'], ['Example', 7, 'The key idea and step-by-step worked examples.'], ['Practice', 8, 'Exercises with hints that fade gradually and instant feedback.'], ['Explain it', 3, 'You explain the idea in your own words and save a review card.']],
+    min: 'min', borrar: 'Clear my progress', seguro: 'Sure? Tap again to clear',
+    error: "The route couldn't load. Open this page with a local server from the project root: python -m http.server 8000 and visit http://localhost:8000/mapa/"
+  }
+};
+const KEY = 'ruta-mate-v1';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let R, TX = {}, lang, est = {}, hpw = 5, sel = null, dep = {}, hijos = {}, orden = [], pos = {}, borrarArmado = false;
+
+try {
+  const g = JSON.parse(localStorage.getItem(KEY)) || {};
+  est = g.estado || {}; hpw = g.hpw || 5; lang = g.lang;
+} catch (e) {}
+if (!lang) lang = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, lang, hpw, estado: est })); } catch (e) {} };
+
+const t = () => UI[lang];
+const tx = () => TX[lang];
+const tema = (id) => R.temas.find((x) => x.id === id);
+const nombreTema = (id) => tx().temas[id].titulo;
+const faseIdx = (fid) => R.fases.findIndex((f) => f.id === fid);
+const libre = (x) => x.prereqs.every((p) => est[p] === 'hecho');
+const clase = (x) => est[x.id] === 'hecho' ? 'hecho' : est[x.id] === 'curso' ? 'curso' : libre(x) ? 'libre' : 'bloq';
+
+async function cargar() {
+  const archivos = ['curriculum/ruta.json', 'curriculum/textos/es.json', 'curriculum/textos/en.json'];
+  for (const base of ['', '../']) {
+    try {
+      const r = await Promise.all(archivos.map((a) => fetch(base + a).then((x) => { if (!x.ok) throw 0; return x.json(); })));
+      return r;
+    } catch (e) {}
+  }
+  throw new Error('carga');
+}
+
+function preparar() {
+  const prof = (x) => dep[x.id] ?? (dep[x.id] = Math.max(0, ...x.prereqs.map(tema).filter((p) => p.fase === x.fase).map((p) => prof(p) + 1)));
+  R.temas.forEach(prof);
+  R.temas.forEach((x) => x.prereqs.forEach((p) => (hijos[p] ||= []).push(x.id)));
+  orden = [...R.temas].sort((a, b) => faseIdx(a.fase) - faseIdx(b.fase) || dep[a.id] - dep[b.id]).map((x) => x.id);
+}
+
+function siguiente() {
+  return orden.find((id) => est[id] === 'curso') || orden.find((id) => est[id] !== 'hecho' && !tema(id).opcional && libre(tema(id)));
+}
+
+function maquetar() {
+  const mapa = $('mapa');
+  const W = mapa.clientWidth, pad = 16, gap = 14, nh = 76, rg = 16, head = 54;
+  const cmax = Math.max(1, Math.floor((W - 2 * pad + gap) / (150 + gap)));
+  let y = 0; pos = {};
+  const zonas = [];
+  R.fases.forEach((f, fi) => {
+    const ns = R.temas.filter((x) => x.fase === f.id);
+    const D = Math.max(...ns.map((x) => dep[x.id])) + 1;
+    const cols = Math.min(D, cmax);
+    const nw = Math.min(250, (W - 2 * pad - (cols - 1) * gap) / cols);
+    const paso = cols > 1 ? (W - 2 * pad - nw) / (cols - 1) : 0;
+    const x0 = cols > 1 ? pad : (W - nw) / 2;
+    let by = y + head;
+    for (let b = 0; b < Math.ceil(D / cols); b++) {
+      const grupos = [];
+      for (let c = 0; c < cols; c++) grupos.push(ns.filter((x) => dep[x.id] === b * cols + c));
+      const filas = Math.max(...grupos.map((g) => g.length));
+      grupos.forEach((g, c) => {
+        const off = (filas - g.length) * (nh + rg) / 2;
+        g.forEach((x, i) => (pos[x.id] = { x: x0 + c * paso, y: by + off + i * (nh + rg), w: nw, h: nh }));
+      });
+      by += filas * (nh + rg);
+    }
+    const h = by - y - rg + pad;
+    zonas.push({ f, fi, y, h });
+    y += h + 14;
+  });
+  mapa.style.height = (y - 14) + 'px';
+  return zonas;
+}
+
+function arista(a, b) {
+  if (b.x >= a.x + a.w - 1) {
+    const sx = a.x + a.w, sy = a.y + a.h / 2, tx = b.x, ty = b.y + b.h / 2, d = Math.max(24, (tx - sx) / 2);
+    return `M${sx} ${sy}C${sx + d} ${sy},${tx - d} ${ty},${tx} ${ty}`;
+  }
+  if (b.y > a.y) {
+    const sx = a.x + a.w / 2, sy = a.y + a.h, tx = b.x + b.w / 2, ty = b.y, m = (ty - sy) / 2;
+    return `M${sx} ${sy}C${sx} ${sy + m},${tx} ${ty - m},${tx} ${ty}`;
+  }
+  const sx = a.x + a.w / 2, sy = a.y, tx = b.x + b.w / 2, ty = b.y + b.h, m = (sy - ty) / 2;
+  return `M${sx} ${sy}C${sx} ${sy - m},${tx} ${ty + m},${tx} ${ty}`;
+}
+
+function dibujarMapa() {
+  const zonas = maquetar();
+  const horasFase = (fid) => R.temas.filter((x) => x.fase === fid).reduce((s, x) => s + x.horas, 0);
+  const zonasHtml = zonas.map((z) => `<div class="zona" style="top:${z.y}px;height:${z.h}px"><h2>${t().fase} ${z.fi + 1} · ${esc(tx().fases[z.f.id].nombre)} <small>${horasFase(z.f.id)} ${t().h}</small></h2></div>`).join('');
+  const paths = R.temas.flatMap((x) => x.prereqs.map((p) => {
+    const c = sel && x.id === sel ? 'pre' : sel && p === sel ? 'pos' : '';
+    return `<path class="${c}" d="${arista(pos[p], pos[x.id])}"/>`;
+  }));
+  paths.sort((a, b) => (a.includes('class=""') ? 0 : 1) - (b.includes('class=""') ? 0 : 1));
+  const nodos = R.temas.map((x) => {
+    const p = pos[x.id], c = clase(x);
+    const extra = x.opcional ? ` · ${t().opc}` : '';
+    const marca = c === 'hecho' ? '✓ ' : '';
+    return `<button type="button" class="n ${c}${x.id === sel ? ' sel' : ''}" data-id="${esc(x.id)}" aria-pressed="${x.id === sel}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px"><span class="i">${marca}${esc(x.id)} · ${x.horas} ${t().h}${extra}</span><span class="t">${esc(nombreTema(x.id))}</span></button>`;
+  }).join('');
+  $('mapa').innerHTML = zonasHtml + `<svg id="aristas" aria-hidden="true">${paths.join('')}</svg>` + nodos;
+}
+
+function dibujarPanel() {
+  const x = tema(sel), T = tx().temas[sel], u = t(), f = tx().fases[x.fase];
+  const chip = (id) => `<button type="button" class="chip${est[id] === 'hecho' ? ' ok' : ''}" data-id="${esc(id)}">${esc(id)} · ${esc(nombreTema(id))}</button>`;
+  const e = est[sel] === 'hecho' ? 2 : est[sel] === 'curso' ? 1 : 0;
+  const tags = [`${x.horas} ${u.h}`, x.opcional && u.opc, x.taller && u.taller].filter(Boolean).map((s) => `<span class="tag">${esc(s)}</span>`).join('');
+  const panel = $('panel');
+  panel.innerHTML = `
+    <button type="button" id="plegar">${panel.classList.contains('min') ? u.plegar[1] : u.plegar[0]}</button>
+    <p class="f">${u.fase} ${faseIdx(x.fase) + 1} · ${esc(f.nombre)}</p>
+    <h3>${esc(T.titulo)}</h3>
+    <div class="cuerpo">
+      <div class="tags">${tags}</div>
+      <p>${esc(T.resumen)}</p>
+      <h4>${u.obj}</h4><ul>${T.objetivos.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+      <h4>${u.para}</h4><p>${esc(T.paraQue)}</p>
+      <h4>${u.estado}</h4>
+      <div class="seg">${u.est.map((s, i) => `<button type="button" class="${i === 1 ? 'c' : ''}" data-est="${i}" aria-pressed="${i === e}">${s}</button>`).join('')}</div>
+      <h4>${u.nec}</h4>${x.prereqs.length ? `<div class="chips">${x.prereqs.map(chip).join('')}</div>` : `<p>${u.nada}</p>`}
+      <h4>${u.abre}</h4>${hijos[sel] ? `<div class="chips">${hijos[sel].map(chip).join('')}</div>` : `<p>${u.meta}</p>`}
+      <div class="proy"><b>${u.proy}</b>${esc(f.proyecto)}</div>
+    </div>`;
+}
+
+function dibujarResumen() {
+  const u = t(), nucleo = R.temas.filter((x) => !x.opcional);
+  const total = nucleo.reduce((s, x) => s + x.horas, 0);
+  const hechas = nucleo.filter((x) => est[x.id] === 'hecho').reduce((s, x) => s + x.horas, 0);
+  $('sTemas').textContent = R.temas.length;
+  $('sHoras').textContent = '≈ ' + R.temas.reduce((s, x) => s + x.horas, 0);
+  $('sPct').textContent = Math.round(100 * hechas / total) + ' %';
+  const s = siguiente();
+  $('sig').textContent = s ? `${u.sig}: ${nombreTema(s)}` : u.fin;
+  $('sig').disabled = !s;
+  $('filas').innerHTML = R.fases.map((f, i) => {
+    const ns = R.temas.filter((x) => x.fase === f.id && !x.opcional);
+    const tot = ns.reduce((a, x) => a + x.horas, 0), h = ns.filter((x) => est[x.id] === 'hecho').reduce((a, x) => a + x.horas, 0);
+    return `<div class="fila"><span>${i + 1}. ${esc(tx().fases[f.id].nombre)}</span><div class="barra"><i style="width:${100 * h / tot}%"></i></div><span class="num">${h}/${tot} ${u.h}</span></div>`;
+  }).join('');
+  const meses = Math.max(1, Math.round((total - hechas) * 1.3 / hpw / 4.35));
+  $('lRitmo').textContent = `${u.ritmo}: ${hpw}`;
+  $('rRitmo').textContent = u.meses(meses);
+}
+
+function dibujarTextos() {
+  const u = t();
+  document.documentElement.lang = lang;
+  $('h1').textContent = tx().titulo;
+  $('intro').textContent = u.intro(R.temas.length, R.fases.length);
+  $('lang').textContent = u.otro;
+  $('lang').setAttribute('aria-label', u.otroAria);
+  $('lTemas').textContent = u.temas; $('lHoras').textContent = u.horas; $('lPct').textContent = u.pct;
+  $('key').innerHTML = u.key.map(([c, s]) => `<span class="${c}"><i></i>${s}</span>`).join('');
+  $('tProg').textContent = u.tProg; $('sProg').textContent = u.sProg; $('nRitmo').textContent = u.nota;
+  $('tSes').textContent = u.tSes; $('sSes').textContent = u.sSes;
+  $('pasos').innerHTML = u.pasos.map(([n, m]) => `<div style="flex:${m}">${n}<small>${m} ${u.min}</small></div>`).join('');
+  $('desc').innerHTML = u.pasos.map(([n, , d]) => `<li><b>${n}.</b> ${d}</li>`).join('');
+  $('borrar').textContent = u.borrar;
+}
+
+function todo() { dibujarTextos(); dibujarMapa(); dibujarPanel(); dibujarResumen(); }
+
+function elegir(id, desplazar) {
+  if (!tema(id)) return;
+  sel = id;
+  $('panel').classList.remove('min');
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  dibujarMapa(); dibujarPanel();
+  if (desplazar) document.querySelector(`.n[data-id="${id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+document.addEventListener('click', (ev) => {
+  const n = ev.target.closest('[data-id]');
+  if (n) { elegir(n.dataset.id, n.classList.contains('chip')); return; }
+  const b = ev.target.closest('[data-est]');
+  if (b) {
+    const v = ['', 'curso', 'hecho'][+b.dataset.est];
+    if (v) est[sel] = v; else delete est[sel];
+    guardar(); dibujarMapa(); dibujarPanel(); dibujarResumen(); return;
+  }
+  if (ev.target.id === 'plegar') { $('panel').classList.toggle('min'); dibujarPanel(); }
+});
+$('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; guardar(); if (R) todo(); });
+$('sig').addEventListener('click', () => { const s = siguiente(); if (s) elegir(s, true); });
+$('hpw').addEventListener('input', (e) => { hpw = +e.target.value; guardar(); dibujarResumen(); });
+$('borrar').addEventListener('click', () => {
+  if (!borrarArmado) { borrarArmado = true; $('borrar').textContent = t().seguro; setTimeout(() => { borrarArmado = false; $('borrar').textContent = t().borrar; }, 4000); return; }
+  borrarArmado = false; est = {}; guardar(); todo();
+});
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (R && id !== sel) elegir(id, true); });
+
+cargar().then(([ruta, es, en]) => {
+  R = ruta; TX = { es, en };
+  preparar();
+  $('hpw').value = hpw;
+  const h = location.hash.slice(1);
+  sel = tema(h) ? h : siguiente() || R.temas[0].id;
+  todo();
+  let ancho = $('mapa').clientWidth;
+  const ro = new ResizeObserver(() => { const w = $('mapa').clientWidth; if (w !== ancho) { ancho = w; dibujarMapa(); } });
+  ro.observe($('mapa'));
+}).catch(() => {
+  $('intro').textContent = '';
+  $('mapa').innerHTML = `<p class="msg">${esc(t().error)}</p>`;
+});
+}
+</script>
+</body>
+</html>

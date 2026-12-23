@@ -1,0 +1,718 @@
+{
+  "idioma": "es",
+  "titulo": "De los números a la inteligencia artificial",
+  "fases": {
+    "numeros": {
+      "nombre": "Números y lógica",
+      "descripcion": "El idioma básico: qué tipos de números existen, cómo se relacionan y cómo leer los símbolos matemáticos.",
+      "proyecto": "Tu mapa de los números: clasifica 30 números de tu vida diaria (una deuda, un precio, π, √2, una temperatura bajo cero) en ℕ, ℤ, ℚ y ℝ, y explica por qué cada uno va donde va."
+    },
+    "algebra": {
+      "nombre": "Álgebra",
+      "descripcion": "Usar letras para razonar sobre muchos números a la vez y despejar lo que no conoces.",
+      "proyecto": "Modela un préstamo o tus ahorros con ecuaciones e interés compuesto, y comprueba tus cuentas con un programa en Python."
+    },
+    "funciones": {
+      "nombre": "Funciones, gráficos y datos",
+      "descripcion": "Ver relaciones entre cantidades como gráficas, medir formas y describir tus primeros datos reales.",
+      "proyecto": "Toma datos reales (población, precios, temperaturas), descríbelos con medias y gráficos, y ajusta a ojo una recta, una exponencial y una curva logística."
+    },
+    "lineal": {
+      "nombre": "Álgebra lineal",
+      "descripcion": "Vectores y matrices: el lenguaje con el que la IA representa y transforma datos.",
+      "proyecto": "Construye un recomendador sencillo con similitud coseno y comprime una foto con SVD usando NumPy."
+    },
+    "calculo": {
+      "nombre": "Cálculo",
+      "descripcion": "Medir el cambio y acumularlo: la base de cómo aprende una red neuronal.",
+      "proyecto": "Programa el descenso del gradiente para encontrar el mínimo de una función de dos variables y dibuja el camino que recorre."
+    },
+    "probabilidad": {
+      "nombre": "Probabilidad",
+      "descripcion": "Razonar con incertidumbre de forma precisa y sin intuiciones engañosas.",
+      "proyecto": "Simula 10 000 lanzamientos y mira aparecer la campana de Gauss; resuelve el problema de Monty Hall y el de una prueba médica con Bayes."
+    },
+    "estadistica": {
+      "nombre": "Estadística",
+      "descripcion": "Aprender de los datos y saber cuánto confiar en lo que aprendes.",
+      "proyecto": "Analiza un conjunto de datos público: plantea una pregunta, contrasta una hipótesis, ajusta una regresión y escribe una conclusión honesta."
+    },
+    "ia": {
+      "nombre": "Matemática de la IA",
+      "descripcion": "Juntarlo todo: cómo aprenden los modelos, de la regresión logística a los transformers.",
+      "proyecto": "Una red neuronal desde cero en NumPy que reconoce dígitos escritos a mano, explicando con tus palabras cada fórmula que usa."
+    }
+  },
+  "temas": {
+    "N1": {
+      "titulo": "Naturales y enteros",
+      "resumen": "Contar (ℕ), añadir el cero y los negativos (ℤ), ubicarlos en la recta numérica y operar respetando el orden de operaciones.",
+      "objetivos": [
+        "Ubico cualquier entero en la recta numérica y los comparo",
+        "Opero con signos sin dudar (−3 − (−5))",
+        "Aplico el orden de operaciones en expresiones largas"
+      ],
+      "paraQue": "Toda la matemática posterior se apoya aquí; un error de signo es el fallo más común en cálculo y estadística."
+    },
+    "N2": {
+      "titulo": "Divisibilidad y primos",
+      "resumen": "Múltiplos, divisores, números primos, descomposición en factores, máximo común divisor y mínimo común múltiplo.",
+      "objetivos": [
+        "Descompongo un número en factores primos",
+        "Calculo MCD y MCM y sé cuándo usar cada uno",
+        "Explico por qué hay infinitos primos"
+      ],
+      "paraQue": "Simplifica fracciones y es la base de la criptografía que protege internet."
+    },
+    "N3": {
+      "titulo": "Fracciones y porcentajes",
+      "resumen": "Los racionales (ℚ): fracciones, decimales y porcentajes como tres caras del mismo número, y cómo operar con ellos.",
+      "objetivos": [
+        "Paso con soltura entre fracción, decimal y porcentaje",
+        "Sumo, multiplico y divido fracciones entendiendo el porqué",
+        "Resuelvo aumentos, descuentos y porcentajes de porcentajes"
+      ],
+      "paraQue": "Las probabilidades son fracciones; las métricas de un modelo de IA (precisión, error) son porcentajes."
+    },
+    "N4": {
+      "titulo": "Potencias y raíces",
+      "resumen": "Exponentes enteros, fraccionarios y negativos, raíces, y notación científica para números enormes o diminutos.",
+      "objetivos": [
+        "Aplico las leyes de los exponentes",
+        "Interpreto a^(1/2) como raíz y a^(−1) como inverso",
+        "Escribo y comparo números en notación científica"
+      ],
+      "paraQue": "Los modelos de IA tienen miles de millones de parámetros y tasas de aprendizaje como 0,0001: se leen en potencias de 10."
+    },
+    "N5": {
+      "titulo": "Irracionales y reales",
+      "resumen": "Números que no son fracciones (√2, π, e), la recta real completa (ℝ), intervalos y valor absoluto.",
+      "objetivos": [
+        "Distingo racionales de irracionales y doy ejemplos",
+        "Escribo intervalos como [a, b) y los dibujo",
+        "Interpreto |x − a| como distancia"
+      ],
+      "paraQue": "El número e aparece en la curva normal, en la función sigmoide y en softmax; la distancia es la idea central del aprendizaje automático."
+    },
+    "N6": {
+      "titulo": "Conjuntos y lógica",
+      "resumen": "Notación de conjuntos (∈, ⊂, ∪, ∩), la cadena ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ, conectores lógicos, implicación y cuantificadores ∀, ∃.",
+      "objetivos": [
+        "Leo en voz alta una frase escrita con símbolos",
+        "Distingo «si A entonces B» de su recíproco",
+        "Uso uniones e intersecciones con diagramas de Venn"
+      ],
+      "paraQue": "Es el alfabeto para leer cualquier libro o artículo técnico, y la base directa de la probabilidad."
+    },
+    "A1": {
+      "titulo": "Expresiones y variables",
+      "resumen": "Una letra como número desconocido o variable; traducir frases a expresiones y simplificarlas.",
+      "objetivos": [
+        "Traduzco un enunciado a una expresión algebraica",
+        "Agrupo términos semejantes y uso la propiedad distributiva",
+        "Evalúo una expresión para valores dados"
+      ],
+      "paraQue": "Una fórmula de IA es una expresión con variables; leerla sin miedo es el primer paso."
+    },
+    "A2": {
+      "titulo": "Ecuaciones lineales",
+      "resumen": "Despejar la incógnita manteniendo el equilibrio, e inecuaciones con su representación en la recta.",
+      "objetivos": [
+        "Resuelvo ecuaciones lineales con fracciones y paréntesis",
+        "Resuelvo inecuaciones y sé cuándo se invierte el signo",
+        "Planteo una ecuación a partir de un problema real"
+      ],
+      "paraQue": "Despejar es la habilidad que usarás en cada fórmula, desde la media hasta la regresión."
+    },
+    "A3": {
+      "titulo": "Sumatorias Σ y productos Π",
+      "resumen": "La notación Σ y Π para escribir sumas y productos largos con índices, y sus propiedades.",
+      "objetivos": [
+        "Desarrollo una sumatoria escrita con índices",
+        "Escribo en notación Σ una suma dada",
+        "Saco constantes fuera de una sumatoria"
+      ],
+      "paraQue": "La media, la varianza, la función de pérdida y la verosimilitud se escriben con Σ y Π."
+    },
+    "A4": {
+      "titulo": "Polinomios y factorización",
+      "resumen": "Operar con polinomios, productos notables y factorizar para simplificar.",
+      "objetivos": [
+        "Multiplico polinomios y reconozco productos notables",
+        "Factorizo por factor común, diferencia de cuadrados y trinomios",
+        "Simplifico fracciones algebraicas"
+      ],
+      "paraQue": "Simplificar expresiones ahorra trabajo al derivar y al resolver ecuaciones."
+    },
+    "A5": {
+      "titulo": "Ecuaciones cuadráticas",
+      "resumen": "Resolver ax² + bx + c = 0 por factorización, completando el cuadrado y con la fórmula general.",
+      "objetivos": [
+        "Resuelvo cuadráticas por los tres métodos",
+        "Uso el discriminante para saber cuántas soluciones hay",
+        "Deduzco la fórmula general completando el cuadrado"
+      ],
+      "paraQue": "El error cuadrático, la función de pérdida más usada, es una parábola."
+    },
+    "A6": {
+      "titulo": "Exponentes y logaritmos",
+      "resumen": "El logaritmo como la pregunta «¿a qué potencia?», sus reglas, el logaritmo natural y las ecuaciones exponenciales.",
+      "objetivos": [
+        "Convierto entre forma exponencial y logarítmica",
+        "Aplico las reglas: log(ab), log(a/b), log(aⁿ)",
+        "Resuelvo ecuaciones de interés compuesto"
+      ],
+      "paraQue": "La pérdida de entropía cruzada y la log-verosimilitud, claves en IA, son logaritmos."
+    },
+    "A7": {
+      "titulo": "Sistemas de ecuaciones",
+      "resumen": "Dos o tres ecuaciones con varias incógnitas: sustitución, reducción y su significado gráfico.",
+      "objetivos": [
+        "Resuelvo sistemas 2×2 y 3×3",
+        "Interpreto la solución como el cruce de rectas",
+        "Reconozco sistemas sin solución o con infinitas"
+      ],
+      "paraQue": "Es la puerta de entrada al álgebra lineal, donde los sistemas se resuelven con matrices."
+    },
+    "PY1": {
+      "titulo": "Taller: Python básico",
+      "resumen": "Python como calculadora: variables, listas, bucles y funciones para comprobar lo que haces a mano.",
+      "objetivos": [
+        "Escribo y ejecuto un programa corto",
+        "Calculo una sumatoria con un bucle",
+        "Defino una función f(x) y la evalúo"
+      ],
+      "paraQue": "Toda la estadística y la IA modernas se practican con Python; empezar pronto quita el miedo."
+    },
+    "F1": {
+      "titulo": "Qué es una función",
+      "resumen": "Una máquina que transforma entradas en salidas: notación f(x), dominio, recorrido y gráfica.",
+      "objetivos": [
+        "Decido si una relación es o no una función",
+        "Hallo dominio y recorrido",
+        "Leo información de una gráfica"
+      ],
+      "paraQue": "Un modelo de IA es, literalmente, una función gigante que transforma datos en predicciones."
+    },
+    "F2": {
+      "titulo": "Rectas y pendiente",
+      "resumen": "El plano cartesiano, la función lineal y = mx + b, la pendiente como ritmo de cambio y la ecuación de una recta.",
+      "objetivos": [
+        "Calculo la pendiente entre dos puntos y la interpreto",
+        "Escribo la ecuación de una recta",
+        "Dibujo una recta a partir de su ecuación"
+      ],
+      "paraQue": "La regresión lineal, el modelo más básico de la IA, consiste en encontrar la mejor recta."
+    },
+    "F3": {
+      "titulo": "Funciones polinómicas",
+      "resumen": "Parábolas y polinomios: vértice, raíces y comportamiento en los extremos.",
+      "objetivos": [
+        "Hallo vértice y raíces de una parábola",
+        "Relaciono los coeficientes con la forma de la gráfica",
+        "Esbozo un polinomio a partir de sus raíces"
+      ],
+      "paraQue": "Ayuda a entender el sobreajuste: un polinomio de grado alto puede pasar por todos los puntos y aun así predecir mal."
+    },
+    "F4": {
+      "titulo": "Exponencial y logaritmo",
+      "resumen": "Crecimiento y decrecimiento exponencial, la función logarítmica y la curva logística (sigmoide).",
+      "objetivos": [
+        "Distingo crecimiento lineal de exponencial",
+        "Grafico eˣ, ln x y sus transformaciones",
+        "Interpreto la sigmoide como una probabilidad entre 0 y 1"
+      ],
+      "paraQue": "La sigmoide y softmax convierten las puntuaciones de una red neuronal en probabilidades."
+    },
+    "F5": {
+      "titulo": "Geometría y trigonometría",
+      "resumen": "Pitágoras, distancia entre puntos, ángulos en radianes, seno y coseno en el círculo unitario.",
+      "objetivos": [
+        "Calculo la distancia entre dos puntos del plano",
+        "Uso seno y coseno para hallar lados y ángulos",
+        "Paso de grados a radianes y uso el círculo unitario"
+      ],
+      "paraQue": "El ángulo entre vectores (coseno) mide cuánto se parecen dos textos o imágenes para una IA."
+    },
+    "F6": {
+      "titulo": "Composición e inversa",
+      "resumen": "Encadenar funciones f(g(x)), deshacerlas con la inversa y transformarlas: desplazar, estirar y reflejar.",
+      "objetivos": [
+        "Compongo dos funciones y hallo el dominio",
+        "Calculo la inversa de una función sencilla",
+        "Predigo el efecto de f(x − h) + k en la gráfica"
+      ],
+      "paraQue": "Una red neuronal es una composición de muchas funciones; la regla de la cadena se basa en esto."
+    },
+    "F7": {
+      "titulo": "Números complejos",
+      "resumen": "El número i, el plano complejo, forma polar y por qué completan la familia de los números (ℂ).",
+      "objetivos": [
+        "Opero con números complejos",
+        "Los represento en el plano y en forma polar",
+        "Resuelvo cuadráticas con discriminante negativo"
+      ],
+      "paraQue": "Opcional para IA; aparece en señales, audio y en algunos valores propios."
+    },
+    "F8": {
+      "titulo": "Estadística descriptiva",
+      "resumen": "Resumir datos: media, mediana, moda, rango, desviación típica, cuartiles, histogramas y diagramas de caja.",
+      "objetivos": [
+        "Calculo e interpreto media, mediana y desviación típica",
+        "Elijo el gráfico adecuado para unos datos",
+        "Detecto valores atípicos y su efecto en la media"
+      ],
+      "paraQue": "Es lo primero que se hace con cualquier conjunto de datos antes de entrenar un modelo."
+    },
+    "PY3": {
+      "titulo": "Taller: datos con pandas",
+      "resumen": "Cargar una tabla real con pandas, calcular resúmenes y dibujar gráficos con matplotlib.",
+      "objetivos": [
+        "Cargo un CSV y exploro sus columnas",
+        "Calculo estadísticos por grupo",
+        "Dibujo histogramas y gráficos de dispersión"
+      ],
+      "paraQue": "Es el flujo de trabajo diario de un analista de datos o ingeniero de IA."
+    },
+    "L1": {
+      "titulo": "Vectores",
+      "resumen": "Un vector como flecha y como lista de números: suma, multiplicación por un escalar y longitud (norma).",
+      "objetivos": [
+        "Sumo vectores y los multiplico por escalares, gráficamente y con números",
+        "Calculo la norma de un vector",
+        "Represento datos (una casa, una persona) como vectores"
+      ],
+      "paraQue": "En IA todo es un vector: una imagen, una palabra, un cliente."
+    },
+    "L2": {
+      "titulo": "Producto punto",
+      "resumen": "El producto escalar, el ángulo entre vectores, la similitud coseno y la proyección.",
+      "objetivos": [
+        "Calculo un producto punto y su significado geométrico",
+        "Uso la similitud coseno para comparar vectores",
+        "Proyecto un vector sobre otro"
+      ],
+      "paraQue": "Los buscadores y los sistemas de recomendación comparan con similitud coseno; la atención de los transformers es un producto punto."
+    },
+    "L3": {
+      "titulo": "Matrices",
+      "resumen": "Tablas de números: suma, multiplicación de matrices, matriz por vector, transpuesta e identidad.",
+      "objetivos": [
+        "Multiplico matrices y sé cuándo es posible",
+        "Escribo un sistema de ecuaciones como Ax = b",
+        "Explico por qué AB ≠ BA en general"
+      ],
+      "paraQue": "Una capa de una red neuronal es exactamente una multiplicación de una matriz por un vector."
+    },
+    "L4": {
+      "titulo": "Matrices que transforman",
+      "resumen": "Ver una matriz como una transformación del plano: rotar, escalar, reflejar y cizallar.",
+      "objetivos": [
+        "Predigo qué hace una matriz 2×2 al plano",
+        "Construyo la matriz de una rotación o un escalado",
+        "Interpreto la composición como producto de matrices"
+      ],
+      "paraQue": "Entender las matrices como movimientos da intuición sobre lo que hace cada capa de una red."
+    },
+    "L5": {
+      "titulo": "Inversa y determinante",
+      "resumen": "Eliminación de Gauss, la matriz inversa y el determinante como factor de cambio de área.",
+      "objetivos": [
+        "Resuelvo sistemas por eliminación de Gauss",
+        "Calculo inversas 2×2 y 3×3",
+        "Interpreto un determinante cero"
+      ],
+      "paraQue": "La solución exacta de la regresión lineal usa la inversa de una matriz."
+    },
+    "L6": {
+      "titulo": "Base, rango, independencia",
+      "resumen": "Combinaciones lineales, independencia, espacio generado, base, dimensión y rango.",
+      "objetivos": [
+        "Decido si unos vectores son linealmente independientes",
+        "Encuentro una base y la dimensión de un espacio",
+        "Relaciono el rango con las soluciones de Ax = b"
+      ],
+      "paraQue": "Explica por qué variables redundantes (colinealidad) rompen un modelo de regresión."
+    },
+    "L7": {
+      "titulo": "Valores propios",
+      "resumen": "Vectores que una matriz solo estira: valores y vectores propios, y diagonalización.",
+      "objetivos": [
+        "Calculo valores y vectores propios de una matriz 2×2",
+        "Interpreto geométricamente un vector propio",
+        "Diagonalizo una matriz sencilla"
+      ],
+      "paraQue": "Son la base de PCA, de PageRank de Google y del análisis de estabilidad del entrenamiento."
+    },
+    "L8": {
+      "titulo": "SVD y PCA",
+      "resumen": "La descomposición en valores singulares y el análisis de componentes principales para reducir dimensiones.",
+      "objetivos": [
+        "Explico la SVD como rotación–estiramiento–rotación",
+        "Reduzco datos a sus componentes principales",
+        "Comprimo una imagen quedándome con pocos valores singulares"
+      ],
+      "paraQue": "Permite visualizar datos de cientos de dimensiones y está detrás de técnicas de ajuste fino como LoRA."
+    },
+    "PY2": {
+      "titulo": "Taller: NumPy",
+      "resumen": "Vectores y matrices en código: arrays, operaciones vectorizadas, producto de matrices y álgebra lineal con NumPy.",
+      "objetivos": [
+        "Creo y opero arrays de NumPy",
+        "Multiplico matrices y resuelvo sistemas con NumPy",
+        "Compruebo con código lo que calculé a mano"
+      ],
+      "paraQue": "NumPy es el cimiento sobre el que se construyen PyTorch y TensorFlow."
+    },
+    "C1": {
+      "titulo": "Límites",
+      "resumen": "Acercarse a un valor sin llegar: la idea intuitiva de límite, continuidad y comportamiento en el infinito.",
+      "objetivos": [
+        "Estimo límites con tablas y gráficas",
+        "Calculo límites sencillos algebraicamente",
+        "Reconozco cuándo una función es continua"
+      ],
+      "paraQue": "Es la idea que da sentido a la derivada y a la integral."
+    },
+    "C2": {
+      "titulo": "La derivada",
+      "resumen": "La tasa de cambio instantánea: la pendiente de la recta tangente, su definición y su significado.",
+      "objetivos": [
+        "Interpreto la derivada como velocidad y como pendiente",
+        "Calculo derivadas sencillas con la definición",
+        "Leo en una gráfica dónde la derivada es positiva, negativa o cero"
+      ],
+      "paraQue": "La derivada le dice a un modelo hacia dónde moverse para equivocarse menos."
+    },
+    "C3": {
+      "titulo": "Reglas y regla de la cadena",
+      "resumen": "Derivar potencias, exponenciales, logaritmos, productos, cocientes y composiciones con la regla de la cadena.",
+      "objetivos": [
+        "Derivo con fluidez funciones habituales",
+        "Aplico la regla de la cadena a composiciones de varias capas",
+        "Derivo la sigmoide y explico su forma"
+      ],
+      "paraQue": "La regla de la cadena es literalmente el algoritmo de retropropagación con el que aprenden las redes neuronales."
+    },
+    "C4": {
+      "titulo": "Máximos y mínimos",
+      "resumen": "Optimización: puntos críticos, segunda derivada, concavidad y problemas de optimización reales.",
+      "objetivos": [
+        "Encuentro máximos y mínimos de una función",
+        "Uso la segunda derivada para clasificarlos",
+        "Resuelvo un problema de optimización con enunciado"
+      ],
+      "paraQue": "Entrenar un modelo es buscar el mínimo de su función de error."
+    },
+    "C5": {
+      "titulo": "Integrales",
+      "resumen": "La integral como acumulación y área, antiderivadas y el teorema fundamental del cálculo.",
+      "objetivos": [
+        "Interpreto una integral como área acumulada",
+        "Calculo integrales sencillas",
+        "Explico el teorema fundamental del cálculo con mis palabras"
+      ],
+      "paraQue": "Las probabilidades de variables continuas, como la normal, son áreas bajo una curva."
+    },
+    "C6": {
+      "titulo": "Series de Taylor",
+      "resumen": "Aproximar funciones complicadas con polinomios: sucesiones, series y polinomios de Taylor.",
+      "objetivos": [
+        "Construyo el polinomio de Taylor de eˣ o sen x",
+        "Uso aproximaciones lineales y cuadráticas",
+        "Entiendo la idea de convergencia"
+      ],
+      "paraQue": "Opcional; justifica por qué el descenso del gradiente funciona localmente y cómo se calculan funciones en una computadora."
+    },
+    "C7": {
+      "titulo": "Derivadas parciales y gradiente",
+      "resumen": "Funciones de varias variables, superficies, derivadas parciales y el gradiente como dirección de máxima subida.",
+      "objetivos": [
+        "Calculo derivadas parciales",
+        "Construyo el vector gradiente y lo interpreto",
+        "Leo mapas de curvas de nivel"
+      ],
+      "paraQue": "Un modelo tiene millones de parámetros: el gradiente dice cómo ajustar todos a la vez."
+    },
+    "C8": {
+      "titulo": "Descenso del gradiente",
+      "resumen": "Bajar la montaña paso a paso: el algoritmo, la tasa de aprendizaje y sus problemas (mínimos locales, oscilaciones).",
+      "objetivos": [
+        "Aplico a mano varios pasos de descenso del gradiente",
+        "Explico el efecto de una tasa de aprendizaje grande o pequeña",
+        "Lo programo en Python para una función de dos variables"
+      ],
+      "paraQue": "Es el motor con el que se entrena prácticamente toda la IA moderna."
+    },
+    "C9": {
+      "titulo": "Jacobiano y Hessiano",
+      "resumen": "La regla de la cadena con varias variables, la matriz jacobiana y una introducción al hessiano.",
+      "objetivos": [
+        "Aplico la regla de la cadena multivariable",
+        "Construyo la matriz jacobiana de una función vectorial",
+        "Interpreto el hessiano como curvatura"
+      ],
+      "paraQue": "Es la forma matricial de la retropropagación que usan PyTorch y TensorFlow."
+    },
+    "P1": {
+      "titulo": "Conteo y combinaciones",
+      "resumen": "Principio multiplicativo, permutaciones, combinaciones y el número combinatorio.",
+      "objetivos": [
+        "Distingo cuándo importa el orden y cuándo no",
+        "Calculo permutaciones y combinaciones",
+        "Resuelvo problemas de conteo con diagramas de árbol"
+      ],
+      "paraQue": "Contar casos posibles es la base para calcular probabilidades exactas."
+    },
+    "P2": {
+      "titulo": "Probabilidad básica",
+      "resumen": "Experimentos aleatorios, espacio muestral, eventos, axiomas y reglas de suma y complemento.",
+      "objetivos": [
+        "Defino el espacio muestral de un experimento",
+        "Aplico las reglas de la suma y del complemento",
+        "Calculo probabilidades con conteo"
+      ],
+      "paraQue": "Una IA no da certezas: da probabilidades. Hay que saber leerlas."
+    },
+    "P3": {
+      "titulo": "Probabilidad condicional",
+      "resumen": "P(A|B): la probabilidad cuando ya sabes algo, la regla del producto, tablas de contingencia e independencia.",
+      "objetivos": [
+        "Calculo probabilidades condicionales con tablas y árboles",
+        "Decido si dos eventos son independientes",
+        "Evito confundir P(A|B) con P(B|A)"
+      ],
+      "paraQue": "Los modelos de lenguaje predicen la siguiente palabra condicionada a las anteriores."
+    },
+    "P4": {
+      "titulo": "Teorema de Bayes",
+      "resumen": "Actualizar creencias con evidencia: probabilidad a priori, verosimilitud y a posteriori.",
+      "objetivos": [
+        "Aplico Bayes a una prueba médica o un filtro de spam",
+        "Explico por qué una prueba fiable puede dar muchos falsos positivos",
+        "Calculo una probabilidad a posteriori paso a paso"
+      ],
+      "paraQue": "Es la base de los clasificadores bayesianos y de la forma de razonar de la ciencia de datos."
+    },
+    "P5": {
+      "titulo": "Variables discretas",
+      "resumen": "Variables aleatorias, funciones de probabilidad y las distribuciones Bernoulli, binomial, geométrica y Poisson.",
+      "objetivos": [
+        "Defino una variable aleatoria y su distribución",
+        "Uso la binomial y la Poisson en problemas reales",
+        "Simulo una distribución en Python"
+      ],
+      "paraQue": "Clasificar sí/no es una Bernoulli; contar eventos por hora es una Poisson."
+    },
+    "P6": {
+      "titulo": "Variables continuas",
+      "resumen": "Funciones de densidad, distribución acumulada, uniforme, exponencial y la distribución normal.",
+      "objetivos": [
+        "Calculo probabilidades como áreas bajo la densidad",
+        "Estandarizo con puntuaciones z",
+        "Uso la regla 68-95-99,7 de la normal"
+      ],
+      "paraQue": "Los pesos de una red se inicializan con distribuciones normales y el ruido se modela con ellas."
+    },
+    "P7": {
+      "titulo": "Esperanza y varianza",
+      "resumen": "Valor esperado, varianza, desviación típica, covarianza y correlación de variables aleatorias.",
+      "objetivos": [
+        "Calculo esperanza y varianza de una distribución",
+        "Uso la linealidad de la esperanza",
+        "Interpreto covarianza y correlación"
+      ],
+      "paraQue": "La función de pérdida es un valor esperado; el equilibrio sesgo–varianza explica el sobreajuste."
+    },
+    "P8": {
+      "titulo": "Grandes números y TCL",
+      "resumen": "La ley de los grandes números y el teorema central del límite: por qué la normal aparece en todas partes.",
+      "objetivos": [
+        "Explico la ley de los grandes números con una simulación",
+        "Enuncio el teorema central del límite y sus condiciones",
+        "Lo aplico para aproximar una suma de variables"
+      ],
+      "paraQue": "Justifica toda la estadística inferencial y el entrenamiento con minilotes (mini-batches)."
+    },
+    "P9": {
+      "titulo": "Distribuciones conjuntas",
+      "resumen": "Varias variables a la vez: distribuciones conjuntas, marginales, matriz de covarianza y normal multivariante.",
+      "objetivos": [
+        "Calculo marginales a partir de una conjunta",
+        "Construyo e interpreto una matriz de covarianza",
+        "Relaciono la normal multivariante con sus vectores propios"
+      ],
+      "paraQue": "Los modelos generativos aprenden la distribución conjunta de los datos para crear otros nuevos."
+    },
+    "E1": {
+      "titulo": "Muestreo",
+      "resumen": "Población y muestra, sesgos de muestreo, estimadores y distribuciones muestrales.",
+      "objetivos": [
+        "Distingo parámetro de estadístico",
+        "Detecto sesgos en cómo se tomó una muestra",
+        "Simulo la distribución muestral de la media"
+      ],
+      "paraQue": "Los datos de entrenamiento son una muestra; si está sesgada, el modelo también lo estará."
+    },
+    "E2": {
+      "titulo": "Intervalos de confianza",
+      "resumen": "Estimar con margen de error: intervalos para medias y proporciones, y bootstrap.",
+      "objetivos": [
+        "Calculo e interpreto correctamente un intervalo de confianza",
+        "Relaciono tamaño de muestra y margen de error",
+        "Construyo un intervalo por bootstrap en Python"
+      ],
+      "paraQue": "Permite decir cuánto confiar en la precisión medida de un modelo."
+    },
+    "E3": {
+      "titulo": "Pruebas de hipótesis",
+      "resumen": "Hipótesis nula y alternativa, estadístico de prueba, p-valor, errores tipo I y II, y potencia.",
+      "objetivos": [
+        "Planteo y resuelvo una prueba t",
+        "Interpreto un p-valor sin los errores habituales",
+        "Explico la diferencia entre significación estadística y relevancia práctica"
+      ],
+      "paraQue": "Sirve para decidir si un modelo nuevo es de verdad mejor o solo tuvo suerte."
+    },
+    "E4": {
+      "titulo": "Regresión lineal simple",
+      "resumen": "Correlación, la recta de mínimos cuadrados, residuos y coeficiente de determinación R².",
+      "objetivos": [
+        "Calculo e interpreto la correlación",
+        "Deduzco la recta de mínimos cuadrados minimizando el error",
+        "Analizo residuos y R²"
+      ],
+      "paraQue": "Es el primer modelo de aprendizaje automático: aprende una recta a partir de datos."
+    },
+    "E5": {
+      "titulo": "Regresión múltiple",
+      "resumen": "Varias variables explicativas, forma matricial y = Xβ, ecuaciones normales e interpretación de coeficientes.",
+      "objetivos": [
+        "Escribo una regresión múltiple en forma matricial",
+        "Resuelvo las ecuaciones normales con NumPy",
+        "Detecto colinealidad"
+      ],
+      "paraQue": "Conecta álgebra lineal, cálculo y estadística en un solo modelo; es una red neuronal de una capa sin activación."
+    },
+    "E6": {
+      "titulo": "Máxima verosimilitud",
+      "resumen": "Elegir los parámetros que hacen más probables los datos observados, usando la log-verosimilitud.",
+      "objetivos": [
+        "Escribo la verosimilitud de unos datos",
+        "Maximizo la log-verosimilitud para una Bernoulli y una normal",
+        "Relaciono máxima verosimilitud con mínimos cuadrados"
+      ],
+      "paraQue": "Casi todas las funciones de pérdida de la IA salen de la máxima verosimilitud."
+    },
+    "E7": {
+      "titulo": "Inferencia bayesiana",
+      "resumen": "Parámetros como variables aleatorias: a priori, a posteriori, distribuciones conjugadas y estimación MAP.",
+      "objetivos": [
+        "Actualizo una distribución a priori Beta con datos",
+        "Comparo el enfoque bayesiano con el frecuentista",
+        "Relaciono la estimación MAP con la regularización"
+      ],
+      "paraQue": "Explica la regularización de los modelos y la cuantificación de la incertidumbre."
+    },
+    "E8": {
+      "titulo": "Experimentos y A/B",
+      "resumen": "Diseño de experimentos, aleatorización, pruebas A/B, tamaño de muestra y correlación frente a causalidad.",
+      "objetivos": [
+        "Diseño una prueba A/B correcta",
+        "Calculo el tamaño de muestra necesario",
+        "Explico por qué correlación no implica causalidad"
+      ],
+      "paraQue": "Es cómo las empresas deciden con datos si un cambio o un modelo funciona mejor."
+    },
+    "I1": {
+      "titulo": "Entropía e información",
+      "resumen": "Medir la sorpresa y la incertidumbre: entropía, entropía cruzada y divergencia KL.",
+      "objetivos": [
+        "Calculo la entropía de una distribución",
+        "Explico la entropía cruzada como pérdida de clasificación",
+        "Interpreto la divergencia KL como distancia entre distribuciones"
+      ],
+      "paraQue": "La entropía cruzada es la función de pérdida con la que se entrenan los modelos de lenguaje."
+    },
+    "I2": {
+      "titulo": "Funciones de pérdida",
+      "resumen": "Cómo medir el error de un modelo: error cuadrático, entropía cruzada, convexidad y paisaje de pérdida.",
+      "objetivos": [
+        "Elijo la pérdida adecuada para regresión o clasificación",
+        "Distingo funciones convexas de no convexas",
+        "Derivo una pérdida respecto a sus parámetros"
+      ],
+      "paraQue": "La pérdida define qué significa «aprender bien» para un modelo."
+    },
+    "I3": {
+      "titulo": "SGD, momentum y Adam",
+      "resumen": "Optimización moderna: descenso estocástico por minilotes, momentum, Adam y ajuste de la tasa de aprendizaje.",
+      "objetivos": [
+        "Explico por qué se usan minilotes",
+        "Comparo SGD, momentum y Adam en una simulación",
+        "Diagnostico un entrenamiento que no converge"
+      ],
+      "paraQue": "Son los optimizadores con los que se entrenan los grandes modelos de hoy."
+    },
+    "I4": {
+      "titulo": "Regresión logística y softmax",
+      "resumen": "Clasificar con probabilidades: regresión logística, frontera de decisión, softmax y métricas de clasificación.",
+      "objetivos": [
+        "Entreno una regresión logística desde cero",
+        "Uso softmax para varias clases",
+        "Interpreto matriz de confusión, precisión y exhaustividad"
+      ],
+      "paraQue": "Es una neurona; y softmax es la última capa de casi todos los modelos de lenguaje."
+    },
+    "I5": {
+      "titulo": "Redes neuronales",
+      "resumen": "Neuronas, capas, funciones de activación (ReLU, sigmoide) y el paso hacia delante como producto de matrices.",
+      "objetivos": [
+        "Calculo a mano el paso hacia delante de una red pequeña",
+        "Explico por qué hacen falta activaciones no lineales",
+        "Escribo una red de dos capas en NumPy"
+      ],
+      "paraQue": "Es la arquitectura base de toda la IA profunda."
+    },
+    "I6": {
+      "titulo": "Backpropagation",
+      "resumen": "Calcular todos los gradientes de una red con la regla de la cadena, hacia atrás y en forma matricial.",
+      "objetivos": [
+        "Aplico retropropagación a mano en una red pequeña",
+        "La implemento en NumPy y verifico con gradientes numéricos",
+        "Explico qué hace la diferenciación automática de PyTorch"
+      ],
+      "paraQue": "Es el algoritmo con el que aprende toda red neuronal."
+    },
+    "I7": {
+      "titulo": "Sobreajuste y regularización",
+      "resumen": "Generalizar a datos nuevos: sesgo y varianza, validación cruzada, regularización L1/L2 y dropout.",
+      "objetivos": [
+        "Detecto sobreajuste con curvas de entrenamiento y validación",
+        "Aplico regularización L2 y explico su efecto",
+        "Diseño una validación cruzada"
+      ],
+      "paraQue": "Un modelo que memoriza no sirve; esto es lo que lo hace útil en el mundo real."
+    },
+    "I8": {
+      "titulo": "Embeddings",
+      "resumen": "Representar palabras, frases e imágenes como vectores donde la cercanía significa parecido.",
+      "objetivos": [
+        "Explico qué es un embedding y cómo se aprende",
+        "Hago búsqueda semántica con similitud coseno",
+        "Visualizo embeddings reducidos con PCA"
+      ],
+      "paraQue": "Es la base de los buscadores semánticos, los recomendadores y la recuperación de información (RAG)."
+    },
+    "I9": {
+      "titulo": "Atención y transformers",
+      "resumen": "La matemática de los transformers: consultas, claves y valores, atención por producto punto escalado y softmax.",
+      "objetivos": [
+        "Calculo a mano una atención con matrices pequeñas",
+        "Explico por qué se divide por √d",
+        "Describo las piezas de un transformer y lo que hace cada una"
+      ],
+      "paraQue": "Es la arquitectura de ChatGPT, Claude y la IA generativa actual."
+    }
+  }
+}

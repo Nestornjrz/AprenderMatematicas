@@ -1,0 +1,450 @@
+{
+  "idioma": "en",
+  "titulo": "From numbers to artificial intelligence",
+  "fases": {
+    "numeros": {
+      "nombre": "Numbers and logic",
+      "descripcion": "The basic language: what kinds of numbers exist, how they relate and how to read mathematical symbols.",
+      "proyecto": "Your map of numbers: sort 30 numbers from daily life (a debt, a price, π, √2, a below-zero temperature) into ℕ, ℤ, ℚ and ℝ, and explain why each one belongs where it does."
+    },
+    "algebra": {
+      "nombre": "Algebra",
+      "descripcion": "Using letters to reason about many numbers at once and solve for what you don't know.",
+      "proyecto": "Model a loan or your savings with equations and compound interest, and check your work with a Python program."
+    },
+    "funciones": {
+      "nombre": "Functions, graphs and data",
+      "descripcion": "Seeing relationships between quantities as graphs, measuring shapes and describing your first real data.",
+      "proyecto": "Take real data (population, prices, temperatures), describe it with means and charts, and fit a line, an exponential and a logistic curve by eye."
+    },
+    "lineal": {
+      "nombre": "Linear algebra",
+      "descripcion": "Vectors and matrices: the language AI uses to represent and transform data.",
+      "proyecto": "Build a simple recommender with cosine similarity and compress a photo with SVD using NumPy."
+    },
+    "calculo": {
+      "nombre": "Calculus",
+      "descripcion": "Measuring change and accumulating it: the basis of how a neural network learns.",
+      "proyecto": "Program gradient descent to find the minimum of a two-variable function and plot the path it takes."
+    },
+    "probabilidad": {
+      "nombre": "Probability",
+      "descripcion": "Reasoning about uncertainty precisely, without misleading intuitions.",
+      "proyecto": "Simulate 10,000 coin tosses and watch the bell curve appear; solve the Monty Hall problem and a medical-test problem with Bayes."
+    },
+    "estadistica": {
+      "nombre": "Statistics",
+      "descripcion": "Learning from data and knowing how much to trust what you learn.",
+      "proyecto": "Analyse a public dataset: ask a question, test a hypothesis, fit a regression and write an honest conclusion."
+    },
+    "ia": {
+      "nombre": "The mathematics of AI",
+      "descripcion": "Putting it all together: how models learn, from logistic regression to transformers.",
+      "proyecto": "A neural network from scratch in NumPy that recognises handwritten digits, explaining every formula it uses in your own words."
+    }
+  },
+  "temas": {
+    "N1": {
+      "titulo": "Natural numbers and integers",
+      "resumen": "Counting (ℕ), adding zero and negatives (ℤ), placing them on the number line and calculating with the right order of operations.",
+      "objetivos": ["I can place any integer on the number line and compare integers", "I handle signs without hesitating (−3 − (−5))", "I apply the order of operations in long expressions"],
+      "paraQue": "All later mathematics rests on this; a sign error is the most common mistake in calculus and statistics."
+    },
+    "N2": {
+      "titulo": "Divisibility and primes",
+      "resumen": "Multiples, divisors, prime numbers, prime factorisation, greatest common divisor and least common multiple.",
+      "objetivos": ["I can factor a number into primes", "I calculate GCD and LCM and know when to use each", "I can explain why there are infinitely many primes"],
+      "paraQue": "It simplifies fractions and underpins the cryptography that protects the internet."
+    },
+    "N3": {
+      "titulo": "Fractions and percentages",
+      "resumen": "The rationals (ℚ): fractions, decimals and percentages as three faces of the same number, and how to calculate with them.",
+      "objetivos": ["I move easily between fraction, decimal and percentage", "I add, multiply and divide fractions understanding why it works", "I solve increases, discounts and percentages of percentages"],
+      "paraQue": "Probabilities are fractions; an AI model's metrics (accuracy, error) are percentages."
+    },
+    "N4": {
+      "titulo": "Powers and roots",
+      "resumen": "Integer, fractional and negative exponents, roots, and scientific notation for huge or tiny numbers.",
+      "objetivos": ["I apply the laws of exponents", "I read a^(1/2) as a root and a^(−1) as a reciprocal", "I write and compare numbers in scientific notation"],
+      "paraQue": "AI models have billions of parameters and learning rates like 0.0001: you read them in powers of 10."
+    },
+    "N5": {
+      "titulo": "Irrationals and real numbers",
+      "resumen": "Numbers that are not fractions (√2, π, e), the complete real line (ℝ), intervals and absolute value.",
+      "objetivos": ["I tell rationals from irrationals and give examples", "I write intervals such as [a, b) and draw them", "I read |x − a| as a distance"],
+      "paraQue": "The number e appears in the normal curve, the sigmoid and softmax; distance is the central idea of machine learning."
+    },
+    "N6": {
+      "titulo": "Sets and logic",
+      "resumen": "Set notation (∈, ⊂, ∪, ∩), the chain ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ, logical connectives, implication and the quantifiers ∀, ∃.",
+      "objetivos": ["I can read a sentence written in symbols aloud", "I distinguish «if A then B» from its converse", "I use unions and intersections with Venn diagrams"],
+      "paraQue": "It is the alphabet for reading any technical book or paper, and the direct basis of probability."
+    },
+    "A1": {
+      "titulo": "Expressions and variables",
+      "resumen": "A letter as an unknown number or a variable; translating sentences into expressions and simplifying them.",
+      "objetivos": ["I translate a word problem into an algebraic expression", "I collect like terms and use the distributive property", "I evaluate an expression for given values"],
+      "paraQue": "An AI formula is an expression with variables; reading one without fear is the first step."
+    },
+    "A2": {
+      "titulo": "Linear equations",
+      "resumen": "Solving for the unknown while keeping the balance, and inequalities shown on the number line.",
+      "objetivos": ["I solve linear equations with fractions and brackets", "I solve inequalities and know when the sign flips", "I set up an equation from a real problem"],
+      "paraQue": "Rearranging formulas is the skill you will use everywhere, from the mean to regression."
+    },
+    "A3": {
+      "titulo": "Sums Σ and products Π",
+      "resumen": "Σ and Π notation for writing long sums and products with indices, and their properties.",
+      "objetivos": ["I expand a sum written with indices", "I write a given sum in Σ notation", "I take constants out of a sum"],
+      "paraQue": "The mean, variance, loss functions and likelihood are all written with Σ and Π."
+    },
+    "A4": {
+      "titulo": "Polynomials and factoring",
+      "resumen": "Working with polynomials, special products and factoring to simplify.",
+      "objetivos": ["I multiply polynomials and recognise special products", "I factor by common factor, difference of squares and trinomials", "I simplify algebraic fractions"],
+      "paraQue": "Simplifying expressions saves work when differentiating and solving equations."
+    },
+    "A5": {
+      "titulo": "Quadratic equations",
+      "resumen": "Solving ax² + bx + c = 0 by factoring, completing the square and with the quadratic formula.",
+      "objetivos": ["I solve quadratics by all three methods", "I use the discriminant to tell how many solutions there are", "I derive the quadratic formula by completing the square"],
+      "paraQue": "Squared error, the most widely used loss function, is a parabola."
+    },
+    "A6": {
+      "titulo": "Exponents and logarithms",
+      "resumen": "The logarithm as the question «to what power?», its rules, the natural log and exponential equations.",
+      "objetivos": ["I convert between exponential and logarithmic form", "I apply the rules: log(ab), log(a/b), log(aⁿ)", "I solve compound-interest equations"],
+      "paraQue": "Cross-entropy loss and log-likelihood, both central to AI, are logarithms."
+    },
+    "A7": {
+      "titulo": "Systems of equations",
+      "resumen": "Two or three equations with several unknowns: substitution, elimination and what they mean graphically.",
+      "objetivos": ["I solve 2×2 and 3×3 systems", "I read the solution as the point where lines cross", "I recognise systems with no solution or infinitely many"],
+      "paraQue": "It is the doorway to linear algebra, where systems are solved with matrices."
+    },
+    "PY1": {
+      "titulo": "Workshop: Python basics",
+      "resumen": "Python as a calculator: variables, lists, loops and functions to check what you do by hand.",
+      "objetivos": ["I write and run a short program", "I compute a sum with a loop", "I define a function f(x) and evaluate it"],
+      "paraQue": "All modern statistics and AI is practised in Python; starting early removes the fear."
+    },
+    "F1": {
+      "titulo": "What a function is",
+      "resumen": "A machine that turns inputs into outputs: f(x) notation, domain, range and graph.",
+      "objetivos": ["I decide whether a relation is a function", "I find domain and range", "I read information from a graph"],
+      "paraQue": "An AI model is, literally, a giant function that turns data into predictions."
+    },
+    "F2": {
+      "titulo": "Lines and slope",
+      "resumen": "The Cartesian plane, the linear function y = mx + b, slope as rate of change and the equation of a line.",
+      "objetivos": ["I calculate the slope between two points and interpret it", "I write the equation of a line", "I draw a line from its equation"],
+      "paraQue": "Linear regression, AI's most basic model, is about finding the best line."
+    },
+    "F3": {
+      "titulo": "Polynomial functions",
+      "resumen": "Parabolas and polynomials: vertex, roots and end behaviour.",
+      "objetivos": ["I find the vertex and roots of a parabola", "I link coefficients to the shape of the graph", "I sketch a polynomial from its roots"],
+      "paraQue": "It helps you understand overfitting: a high-degree polynomial can pass through every point and still predict badly."
+    },
+    "F4": {
+      "titulo": "Exponential and logarithm",
+      "resumen": "Exponential growth and decay, the logarithmic function and the logistic (sigmoid) curve.",
+      "objetivos": ["I tell linear growth from exponential growth", "I graph eˣ, ln x and their transformations", "I read the sigmoid as a probability between 0 and 1"],
+      "paraQue": "The sigmoid and softmax turn a neural network's scores into probabilities."
+    },
+    "F5": {
+      "titulo": "Geometry and trigonometry",
+      "resumen": "Pythagoras, distance between points, angles in radians, sine and cosine on the unit circle.",
+      "objetivos": ["I calculate the distance between two points in the plane", "I use sine and cosine to find sides and angles", "I convert degrees to radians and use the unit circle"],
+      "paraQue": "The angle between vectors (cosine) measures how similar two texts or images are to an AI."
+    },
+    "F6": {
+      "titulo": "Composition and inverses",
+      "resumen": "Chaining functions f(g(x)), undoing them with the inverse and transforming them: shifting, stretching and reflecting.",
+      "objetivos": ["I compose two functions and find the domain", "I find the inverse of a simple function", "I predict the effect of f(x − h) + k on the graph"],
+      "paraQue": "A neural network is a composition of many functions; the chain rule is built on this."
+    },
+    "F7": {
+      "titulo": "Complex numbers",
+      "resumen": "The number i, the complex plane, polar form and why they complete the family of numbers (ℂ).",
+      "objetivos": ["I calculate with complex numbers", "I draw them in the plane and in polar form", "I solve quadratics with a negative discriminant"],
+      "paraQue": "Optional for AI; they appear in signals, audio and some eigenvalues."
+    },
+    "F8": {
+      "titulo": "Descriptive statistics",
+      "resumen": "Summarising data: mean, median, mode, range, standard deviation, quartiles, histograms and box plots.",
+      "objetivos": ["I calculate and interpret mean, median and standard deviation", "I choose the right chart for a dataset", "I spot outliers and their effect on the mean"],
+      "paraQue": "It is the first thing you do with any dataset before training a model."
+    },
+    "PY3": {
+      "titulo": "Workshop: data with pandas",
+      "resumen": "Loading a real table with pandas, computing summaries and drawing charts with matplotlib.",
+      "objetivos": ["I load a CSV and explore its columns", "I compute statistics by group", "I draw histograms and scatter plots"],
+      "paraQue": "It is the daily workflow of a data analyst or AI engineer."
+    },
+    "L1": {
+      "titulo": "Vectors",
+      "resumen": "A vector as an arrow and as a list of numbers: addition, scalar multiplication and length (norm).",
+      "objetivos": ["I add vectors and scale them, graphically and with numbers", "I calculate the norm of a vector", "I represent data (a house, a person) as vectors"],
+      "paraQue": "In AI everything is a vector: an image, a word, a customer."
+    },
+    "L2": {
+      "titulo": "Dot product",
+      "resumen": "The dot product, the angle between vectors, cosine similarity and projection.",
+      "objetivos": ["I calculate a dot product and know its geometric meaning", "I use cosine similarity to compare vectors", "I project one vector onto another"],
+      "paraQue": "Search engines and recommenders compare with cosine similarity; attention in transformers is a dot product."
+    },
+    "L3": {
+      "titulo": "Matrices",
+      "resumen": "Tables of numbers: addition, matrix multiplication, matrix times vector, transpose and identity.",
+      "objetivos": ["I multiply matrices and know when it is possible", "I write a system of equations as Ax = b", "I explain why AB ≠ BA in general"],
+      "paraQue": "A neural-network layer is exactly a matrix multiplied by a vector."
+    },
+    "L4": {
+      "titulo": "Matrices as transformations",
+      "resumen": "Seeing a matrix as a transformation of the plane: rotating, scaling, reflecting and shearing.",
+      "objetivos": ["I predict what a 2×2 matrix does to the plane", "I build the matrix of a rotation or a scaling", "I read composition as a matrix product"],
+      "paraQue": "Seeing matrices as movements gives intuition for what each layer of a network does."
+    },
+    "L5": {
+      "titulo": "Inverse and determinant",
+      "resumen": "Gaussian elimination, the inverse matrix and the determinant as the factor by which area changes.",
+      "objetivos": ["I solve systems by Gaussian elimination", "I calculate 2×2 and 3×3 inverses", "I interpret a zero determinant"],
+      "paraQue": "The exact solution of linear regression uses the inverse of a matrix."
+    },
+    "L6": {
+      "titulo": "Basis, rank, independence",
+      "resumen": "Linear combinations, independence, span, basis, dimension and rank.",
+      "objetivos": ["I decide whether vectors are linearly independent", "I find a basis and the dimension of a space", "I link rank to the solutions of Ax = b"],
+      "paraQue": "It explains why redundant variables (collinearity) break a regression model."
+    },
+    "L7": {
+      "titulo": "Eigenvalues",
+      "resumen": "Vectors that a matrix only stretches: eigenvalues and eigenvectors, and diagonalisation.",
+      "objetivos": ["I calculate eigenvalues and eigenvectors of a 2×2 matrix", "I interpret an eigenvector geometrically", "I diagonalise a simple matrix"],
+      "paraQue": "They underpin PCA, Google's PageRank and the stability analysis of training."
+    },
+    "L8": {
+      "titulo": "SVD and PCA",
+      "resumen": "Singular value decomposition and principal component analysis for reducing dimensions.",
+      "objetivos": ["I explain SVD as rotate–stretch–rotate", "I reduce data to its principal components", "I compress an image keeping only a few singular values"],
+      "paraQue": "It lets you visualise data with hundreds of dimensions and sits behind fine-tuning techniques such as LoRA."
+    },
+    "PY2": {
+      "titulo": "Workshop: NumPy",
+      "resumen": "Vectors and matrices in code: arrays, vectorised operations, matrix products and linear algebra with NumPy.",
+      "objetivos": ["I create and operate on NumPy arrays", "I multiply matrices and solve systems with NumPy", "I check in code what I calculated by hand"],
+      "paraQue": "NumPy is the foundation PyTorch and TensorFlow are built on."
+    },
+    "C1": {
+      "titulo": "Limits",
+      "resumen": "Getting closer to a value without reaching it: the intuitive idea of a limit, continuity and behaviour at infinity.",
+      "objetivos": ["I estimate limits with tables and graphs", "I calculate simple limits algebraically", "I recognise when a function is continuous"],
+      "paraQue": "It is the idea that gives meaning to the derivative and the integral."
+    },
+    "C2": {
+      "titulo": "The derivative",
+      "resumen": "The instantaneous rate of change: the slope of the tangent line, its definition and its meaning.",
+      "objetivos": ["I interpret the derivative as speed and as slope", "I calculate simple derivatives from the definition", "I read from a graph where the derivative is positive, negative or zero"],
+      "paraQue": "The derivative tells a model which way to move to make fewer mistakes."
+    },
+    "C3": {
+      "titulo": "Rules and the chain rule",
+      "resumen": "Differentiating powers, exponentials, logarithms, products, quotients and compositions with the chain rule.",
+      "objetivos": ["I differentiate common functions fluently", "I apply the chain rule to compositions of several layers", "I differentiate the sigmoid and explain its shape"],
+      "paraQue": "The chain rule is literally backpropagation, the algorithm neural networks learn with."
+    },
+    "C4": {
+      "titulo": "Maxima and minima",
+      "resumen": "Optimisation: critical points, second derivative, concavity and real optimisation problems.",
+      "objetivos": ["I find the maxima and minima of a function", "I use the second derivative to classify them", "I solve a worded optimisation problem"],
+      "paraQue": "Training a model means searching for the minimum of its error function."
+    },
+    "C5": {
+      "titulo": "Integrals",
+      "resumen": "The integral as accumulation and area, antiderivatives and the fundamental theorem of calculus.",
+      "objetivos": ["I interpret an integral as accumulated area", "I calculate simple integrals", "I explain the fundamental theorem of calculus in my own words"],
+      "paraQue": "Probabilities of continuous variables, such as the normal, are areas under a curve."
+    },
+    "C6": {
+      "titulo": "Taylor series",
+      "resumen": "Approximating complicated functions with polynomials: sequences, series and Taylor polynomials.",
+      "objetivos": ["I build the Taylor polynomial of eˣ or sin x", "I use linear and quadratic approximations", "I understand the idea of convergence"],
+      "paraQue": "Optional; it justifies why gradient descent works locally and how computers evaluate functions."
+    },
+    "C7": {
+      "titulo": "Partial derivatives and gradient",
+      "resumen": "Functions of several variables, surfaces, partial derivatives and the gradient as the direction of steepest ascent.",
+      "objetivos": ["I calculate partial derivatives", "I build the gradient vector and interpret it", "I read contour maps"],
+      "paraQue": "A model has millions of parameters: the gradient says how to adjust them all at once."
+    },
+    "C8": {
+      "titulo": "Gradient descent",
+      "resumen": "Walking down the mountain step by step: the algorithm, the learning rate and its pitfalls (local minima, oscillation).",
+      "objetivos": ["I apply several gradient-descent steps by hand", "I explain the effect of a large or small learning rate", "I program it in Python for a two-variable function"],
+      "paraQue": "It is the engine that trains practically all modern AI."
+    },
+    "C9": {
+      "titulo": "Jacobian and Hessian",
+      "resumen": "The multivariable chain rule, the Jacobian matrix and an introduction to the Hessian.",
+      "objetivos": ["I apply the multivariable chain rule", "I build the Jacobian matrix of a vector function", "I interpret the Hessian as curvature"],
+      "paraQue": "It is the matrix form of backpropagation used by PyTorch and TensorFlow."
+    },
+    "P1": {
+      "titulo": "Counting and combinations",
+      "resumen": "The multiplication principle, permutations, combinations and the binomial coefficient.",
+      "objetivos": ["I tell when order matters and when it doesn't", "I calculate permutations and combinations", "I solve counting problems with tree diagrams"],
+      "paraQue": "Counting possible cases is the basis for calculating exact probabilities."
+    },
+    "P2": {
+      "titulo": "Basic probability",
+      "resumen": "Random experiments, sample space, events, axioms and the addition and complement rules.",
+      "objetivos": ["I define the sample space of an experiment", "I apply the addition and complement rules", "I calculate probabilities by counting"],
+      "paraQue": "An AI gives no certainties, only probabilities. You need to know how to read them."
+    },
+    "P3": {
+      "titulo": "Conditional probability",
+      "resumen": "P(A|B): probability once you already know something, the product rule, contingency tables and independence.",
+      "objetivos": ["I calculate conditional probabilities with tables and trees", "I decide whether two events are independent", "I avoid confusing P(A|B) with P(B|A)"],
+      "paraQue": "Language models predict the next word conditioned on the previous ones."
+    },
+    "P4": {
+      "titulo": "Bayes' theorem",
+      "resumen": "Updating beliefs with evidence: prior, likelihood and posterior.",
+      "objetivos": ["I apply Bayes to a medical test or a spam filter", "I explain why a reliable test can give many false positives", "I calculate a posterior probability step by step"],
+      "paraQue": "It underlies Bayesian classifiers and the way data science reasons."
+    },
+    "P5": {
+      "titulo": "Discrete random variables",
+      "resumen": "Random variables, probability mass functions and the Bernoulli, binomial, geometric and Poisson distributions.",
+      "objetivos": ["I define a random variable and its distribution", "I use the binomial and Poisson in real problems", "I simulate a distribution in Python"],
+      "paraQue": "A yes/no classification is a Bernoulli; counting events per hour is a Poisson."
+    },
+    "P6": {
+      "titulo": "Continuous random variables",
+      "resumen": "Density functions, cumulative distribution, uniform, exponential and the normal distribution.",
+      "objetivos": ["I calculate probabilities as areas under the density", "I standardise with z-scores", "I use the normal's 68-95-99.7 rule"],
+      "paraQue": "Network weights are initialised with normal distributions and noise is modelled with them."
+    },
+    "P7": {
+      "titulo": "Expectation and variance",
+      "resumen": "Expected value, variance, standard deviation, covariance and correlation of random variables.",
+      "objetivos": ["I calculate the expectation and variance of a distribution", "I use linearity of expectation", "I interpret covariance and correlation"],
+      "paraQue": "A loss function is an expected value; the bias–variance trade-off explains overfitting."
+    },
+    "P8": {
+      "titulo": "Large numbers and the CLT",
+      "resumen": "The law of large numbers and the central limit theorem: why the normal shows up everywhere.",
+      "objetivos": ["I explain the law of large numbers with a simulation", "I state the central limit theorem and its conditions", "I use it to approximate a sum of variables"],
+      "paraQue": "It justifies all inferential statistics and training with mini-batches."
+    },
+    "P9": {
+      "titulo": "Joint distributions",
+      "resumen": "Several variables at once: joint and marginal distributions, the covariance matrix and the multivariate normal.",
+      "objetivos": ["I calculate marginals from a joint distribution", "I build and interpret a covariance matrix", "I link the multivariate normal to its eigenvectors"],
+      "paraQue": "Generative models learn the joint distribution of data in order to create new examples."
+    },
+    "E1": {
+      "titulo": "Sampling",
+      "resumen": "Population and sample, sampling bias, estimators and sampling distributions.",
+      "objetivos": ["I distinguish a parameter from a statistic", "I spot bias in how a sample was taken", "I simulate the sampling distribution of the mean"],
+      "paraQue": "Training data is a sample; if it is biased, the model will be too."
+    },
+    "E2": {
+      "titulo": "Confidence intervals",
+      "resumen": "Estimating with a margin of error: intervals for means and proportions, and the bootstrap.",
+      "objetivos": ["I calculate and correctly interpret a confidence interval", "I link sample size to margin of error", "I build a bootstrap interval in Python"],
+      "paraQue": "It lets you say how far to trust a model's measured accuracy."
+    },
+    "E3": {
+      "titulo": "Hypothesis testing",
+      "resumen": "Null and alternative hypotheses, test statistic, p-value, type I and II errors, and power.",
+      "objetivos": ["I set up and carry out a t-test", "I interpret a p-value without the usual mistakes", "I explain the difference between statistical significance and practical importance"],
+      "paraQue": "It helps decide whether a new model is really better or just got lucky."
+    },
+    "E4": {
+      "titulo": "Simple linear regression",
+      "resumen": "Correlation, the least-squares line, residuals and the coefficient of determination R².",
+      "objetivos": ["I calculate and interpret correlation", "I derive the least-squares line by minimising the error", "I analyse residuals and R²"],
+      "paraQue": "It is the first machine-learning model: it learns a line from data."
+    },
+    "E5": {
+      "titulo": "Multiple regression",
+      "resumen": "Several explanatory variables, matrix form y = Xβ, normal equations and interpreting coefficients.",
+      "objetivos": ["I write a multiple regression in matrix form", "I solve the normal equations with NumPy", "I detect collinearity"],
+      "paraQue": "It joins linear algebra, calculus and statistics in one model; it is a one-layer neural network without activation."
+    },
+    "E6": {
+      "titulo": "Maximum likelihood",
+      "resumen": "Choosing the parameters that make the observed data most probable, using the log-likelihood.",
+      "objetivos": ["I write the likelihood of some data", "I maximise the log-likelihood for a Bernoulli and a normal", "I link maximum likelihood to least squares"],
+      "paraQue": "Almost every loss function in AI comes from maximum likelihood."
+    },
+    "E7": {
+      "titulo": "Bayesian inference",
+      "resumen": "Parameters as random variables: prior, posterior, conjugate distributions and MAP estimation.",
+      "objetivos": ["I update a Beta prior with data", "I compare the Bayesian and frequentist approaches", "I link MAP estimation to regularisation"],
+      "paraQue": "It explains model regularisation and how to quantify uncertainty."
+    },
+    "E8": {
+      "titulo": "Experiments and A/B tests",
+      "resumen": "Experimental design, randomisation, A/B testing, sample size and correlation versus causation.",
+      "objetivos": ["I design a sound A/B test", "I calculate the sample size needed", "I explain why correlation does not imply causation"],
+      "paraQue": "It is how companies decide with data whether a change or a model works better."
+    },
+    "I1": {
+      "titulo": "Entropy and information",
+      "resumen": "Measuring surprise and uncertainty: entropy, cross-entropy and KL divergence.",
+      "objetivos": ["I calculate the entropy of a distribution", "I explain cross-entropy as a classification loss", "I interpret KL divergence as a distance between distributions"],
+      "paraQue": "Cross-entropy is the loss function language models are trained with."
+    },
+    "I2": {
+      "titulo": "Loss functions",
+      "resumen": "How to measure a model's error: squared error, cross-entropy, convexity and the loss landscape.",
+      "objetivos": ["I choose the right loss for regression or classification", "I tell convex from non-convex functions", "I differentiate a loss with respect to its parameters"],
+      "paraQue": "The loss defines what «learning well» means for a model."
+    },
+    "I3": {
+      "titulo": "SGD, momentum and Adam",
+      "resumen": "Modern optimisation: stochastic mini-batch descent, momentum, Adam and tuning the learning rate.",
+      "objetivos": ["I explain why mini-batches are used", "I compare SGD, momentum and Adam in a simulation", "I diagnose training that doesn't converge"],
+      "paraQue": "These are the optimisers today's large models are trained with."
+    },
+    "I4": {
+      "titulo": "Logistic regression and softmax",
+      "resumen": "Classifying with probabilities: logistic regression, decision boundary, softmax and classification metrics.",
+      "objetivos": ["I train a logistic regression from scratch", "I use softmax for several classes", "I interpret a confusion matrix, precision and recall"],
+      "paraQue": "It is a single neuron; and softmax is the last layer of almost every language model."
+    },
+    "I5": {
+      "titulo": "Neural networks",
+      "resumen": "Neurons, layers, activation functions (ReLU, sigmoid) and the forward pass as matrix products.",
+      "objetivos": ["I calculate the forward pass of a small network by hand", "I explain why non-linear activations are needed", "I write a two-layer network in NumPy"],
+      "paraQue": "It is the base architecture of all deep learning."
+    },
+    "I6": {
+      "titulo": "Backpropagation",
+      "resumen": "Computing every gradient of a network with the chain rule, backwards and in matrix form.",
+      "objetivos": ["I apply backpropagation by hand to a small network", "I implement it in NumPy and check it against numerical gradients", "I explain what PyTorch's automatic differentiation does"],
+      "paraQue": "It is the algorithm every neural network learns with."
+    },
+    "I7": {
+      "titulo": "Overfitting and regularisation",
+      "resumen": "Generalising to new data: bias and variance, cross-validation, L1/L2 regularisation and dropout.",
+      "objetivos": ["I detect overfitting from training and validation curves", "I apply L2 regularisation and explain its effect", "I design a cross-validation"],
+      "paraQue": "A model that memorises is useless; this is what makes it work in the real world."
+    },
+    "I8": {
+      "titulo": "Embeddings",
+      "resumen": "Representing words, sentences and images as vectors where closeness means similarity.",
+      "objetivos": ["I explain what an embedding is and how it is learned", "I do semantic search with cosine similarity", "I visualise embeddings reduced with PCA"],
+      "paraQue": "It is the basis of semantic search, recommenders and retrieval-augmented generation (RAG)."
+    },
+    "I9": {
+      "titulo": "Attention and transformers",
+      "resumen": "The mathematics of transformers: queries, keys and values, scaled dot-product attention and softmax.",
+      "objetivos": ["I calculate an attention step by hand with small matrices", "I explain why we divide by √d", "I describe the parts of a transformer and what each one does"],
+      "paraQue": "It is the architecture behind ChatGPT, Claude and today's generative AI."
+    }
+  }
+}
