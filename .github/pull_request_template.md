@@ -8,7 +8,7 @@ Tarea del backlog: H?-?
 
 ## Lista de comprobación
 
-- [ ] `npm run check` pasa (antes del Hito 0: `node scripts/validar-ruta.mjs`)
+- [ ] `npm run check` pasa
 - [ ] Textos en español **y** en inglés; probado cambiando de idioma con un clic
 - [ ] Probado a 400 px de ancho y en escritorio, solo con teclado
 - [ ] Ejercicios nuevos con test que verifica la solución

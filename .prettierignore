@@ -1,0 +1,11 @@
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+
+# Documentación, datos y prototipo: se mantienen con su formato propio
+*.md
+curriculum
+mapa
+scripts/validar-ruta.mjs
