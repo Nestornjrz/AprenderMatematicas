@@ -23,7 +23,7 @@ No es una regla rígida: los dos pueden hacer de todo. Lo importante es no tener
 4. **Revisión cruzada.** Pide al otro agente:
    > Revisa el PR #12 contra AGENTS.md y los criterios de H1-2. Comprueba la corrección matemática y los dos idiomas.
 5. **Tú pruebas** la vista previa: ¿se entiende?, ¿es cómodo?, ¿funciona en los dos idiomas?
-6. Fusionas el PR a `main` y marcas la tarea como hecha en el backlog.
+6. Fusionas el PR a `main` cuando la comprobación `check` esté en verde. La tarea ya va marcada en el backlog dentro del mismo PR.
 
 ## Saber en qué punto está el proyecto
 

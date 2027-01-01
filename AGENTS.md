@@ -71,6 +71,7 @@ npm run validate   # valida el currículo (node scripts/validar-ruta.mjs)
 npm run check      # validate + lint + test + e2e: debe pasar antes de abrir un PR
 ```
 
+- GitHub Actions ejecuta `npm run check` en cada PR (`.github/workflows/check.yml`). Si falla una prueba de navegador, la traza queda adjunta a la ejecución.
 - `npm run e2e` usa el puerto 4173: cierra antes `npm run preview` si lo tienes abierto.
 - Vitest se lanza con `scripts/run-vitest.mjs`, no directamente: en Windows falla si VS Code abre la carpeta como `c:\` en minúscula.
 - El prototipo del mapa se sigue viendo con `python -m http.server 8000` en http://localhost:8000/mapa/.
