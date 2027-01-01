@@ -29,6 +29,8 @@ Una aplicación web **bilingüe (español / inglés)** que guía a una persona a
 | `docs/backlog.md` | Tareas ordenadas por hitos, con criterios de aceptación. |
 | `docs/flujo-ia.md` | Cómo colaboran Claude y Codex (ramas, PR, revisión cruzada). |
 
+Para saber en qué punto está el proyecto, usa el skill `estado` (`.claude/skills/estado/SKILL.md`), que ejecuta `node scripts/estado.mjs`.
+
 ## Reglas no negociables
 
 1. **Bilingüe siempre.** Ningún texto visible al usuario se escribe directamente en el código: va en los archivos de idioma (`src/locales/{es,en}.json` para la interfaz, `curriculum/textos/` y `content/` para el contenido). Toda funcionalidad o contenido nuevo se entrega **en los dos idiomas** en el mismo PR. Cambiar de idioma es un solo clic, no recarga la página y conserva el lugar donde estaba el usuario.
