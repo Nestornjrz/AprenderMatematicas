@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  /* 18px with default browser settings; still follows the user's own font size. */
+  font-size: 112.5%;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+}

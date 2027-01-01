@@ -50,25 +50,32 @@ Una aplicación web **bilingüe (español / inglés)** que guía a una persona a
 
 ## Comandos
 
-```bash
-node scripts/validar-ruta.mjs          # valida el currículo (ya disponible)
-python -m http.server 8000             # sirve el prototipo del mapa en http://localhost:8000/mapa/
-```
-
-Cuando exista la app (Hito 0 del backlog), se documentarán aquí:
+Requiere Node 22.12 o posterior. La primera vez:
 
 ```bash
 npm install
-npm run dev        # servidor de desarrollo
-npm test           # pruebas unitarias (Vitest)
-npm run e2e        # pruebas de extremo a extremo (Playwright)
-npm run lint       # ESLint + comprobación de tipos
-npm run check      # todo lo anterior + validar-ruta: debe pasar antes de abrir un PR
+npx playwright install chromium   # navegador para las pruebas de extremo a extremo
 ```
+
+```bash
+npm run dev        # servidor de desarrollo: http://localhost:5173/AprenderMatematicas/
+npm run build      # comprueba tipos y genera dist/
+npm run preview    # sirve dist/ en http://localhost:4173/AprenderMatematicas/
+npm test           # pruebas unitarias (Vitest); npm run test:watch las repite al guardar
+npm run e2e        # pruebas de extremo a extremo (Playwright) sobre la versión construida
+npm run lint       # ESLint + Prettier + comprobación de tipos
+npm run format     # aplica Prettier
+npm run validate   # valida el currículo (node scripts/validar-ruta.mjs)
+npm run check      # validate + lint + test + e2e: debe pasar antes de abrir un PR
+```
+
+- `npm run e2e` usa el puerto 4173: cierra antes `npm run preview` si lo tienes abierto.
+- Vitest se lanza con `scripts/run-vitest.mjs`, no directamente: en Windows falla si VS Code abre la carpeta como `c:\` en minúscula.
+- El prototipo del mapa se sigue viendo con `python -m http.server 8000` en http://localhost:8000/mapa/.
 
 ## Definición de terminado (para cualquier PR)
 
-- [ ] `npm run check` pasa (o, antes del Hito 0, `node scripts/validar-ruta.mjs`).
+- [ ] `npm run check` pasa.
 - [ ] Textos nuevos en español **y** en inglés; probado cambiando de idioma.
 - [ ] Probado a 400 px de ancho y en escritorio, con teclado.
 - [ ] Ejercicios nuevos con test que verifica la solución.

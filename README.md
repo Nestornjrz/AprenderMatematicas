@@ -19,6 +19,14 @@ Aplicación web bilingüe (español ⇄ inglés) que guía paso a paso desde los
 
 Con 5 horas por semana (más repasos), son unos 18 meses; con 8 horas, unos 11.
 
+## Arrancar la app
+
+```bash
+npm install
+npm run dev
+# abre http://localhost:5173/AprenderMatematicas/
+```
+
 ## Ver el mapa interactivo
 
 ```bash
@@ -32,7 +40,7 @@ React + TypeScript (Vite), como aplicación web instalable (PWA) que funciona si
 
 ## Estado
 
-Fase de preparación: currículo, mapa prototipo y documentación listos. Siguiente paso: Hito 0 de [docs/backlog.md](docs/backlog.md).
+Currículo, mapa prototipo y documentación listos. En curso: Hito 0 (base de la app) de [docs/backlog.md](docs/backlog.md).
 
 ## Documentación
 
