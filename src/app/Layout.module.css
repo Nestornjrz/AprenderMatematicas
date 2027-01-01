@@ -1,5 +1,46 @@
+.page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: max(1rem, 3vw);
+  padding-bottom: 3rem;
+}
+
+/* Wraps onto a second line on narrow screens or with large text. */
 .header {
   display: flex;
-  justify-content: flex-end;
-  padding: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.brand,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.link {
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.link[aria-current='page'] {
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 3px;
 }

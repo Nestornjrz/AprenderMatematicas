@@ -1,7 +1,7 @@
+import { readPreference, savePreference } from '../lib/storage';
+
 export const languages = ['es', 'en'] as const;
 export type Language = (typeof languages)[number];
-
-const STORAGE_KEY = 'aprender-matematicas:lang';
 
 export function isLanguage(value: unknown): value is Language {
   return languages.some((language) => language === value);
@@ -16,20 +16,11 @@ export function detectLanguage(preferred: readonly string[]): Language {
   return 'en';
 }
 
-// Storage can be blocked by the browser: the app then works without remembering the choice.
 export function readSavedLanguage(): Language | null {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return isLanguage(saved) ? saved : null;
-  } catch {
-    return null;
-  }
+  const saved = readPreference('lang');
+  return isLanguage(saved) ? saved : null;
 }
 
 export function saveLanguage(language: Language): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, language);
-  } catch {
-    // Nothing to do: the language still changes for this visit.
-  }
+  savePreference('lang', language);
 }

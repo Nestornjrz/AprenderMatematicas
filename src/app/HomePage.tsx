@@ -4,9 +4,9 @@ import styles from './HomePage.module.css';
 export function HomePage() {
   const { t } = useTranslation();
   return (
-    <main className={styles.page}>
-      <h1>{t('app.title')}</h1>
-      <p>{t('app.tagline')}</p>
+    <main>
+      <h1>{t('home.title')}</h1>
+      <p className={styles.intro}>{t('home.intro')}</p>
     </main>
   );
 }
