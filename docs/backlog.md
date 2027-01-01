@@ -4,6 +4,13 @@ Tareas ordenadas. Cada una es un PR. Marca `[x]` al fusionarla. Los criterios de
 
 Estrategia: primero una **fase completa y excelente** (Fase 1, Números y lógica) de principio a fin, y solo después ampliar el contenido. Así validas el método aprendiendo de verdad antes de invertir en las demás fases.
 
+## Pendientes del usuario
+
+Lo que depende de ti y no es una tarea de código. `/estado` muestra los que sigan abiertos.
+
+- [ ] **Conectar Codex al repositorio.** Para que pueda abrir y revisar PR (`docs/flujo-ia.md`, «Preparación única»).
+- [ ] **Proteger la rama `main` en GitHub.** Mejor después de H0-2, para exigir también que pasen las pruebas.
+
 ## Hito 0: base del proyecto
 
 - [ ] **H0-1 · Andamiaje.** Vite + React + TypeScript strict, React Router con `createHashRouter`, CSS Modules, ESLint, Prettier, Vitest, Playwright y los scripts `dev`, `build`, `preview`, `test`, `e2e`, `lint` y `check` (este último incluye `node scripts/validar-ruta.mjs`). `base: '/AprenderMatematicas/'` en `vite.config.ts`.
@@ -14,6 +21,8 @@ Estrategia: primero una **fase completa y excelente** (Fase 1, Números y lógic
 - [ ] **H0-4 · Diseño base.** Tipografía (texto ≥ 18 px), colores claro/oscuro tomados del prototipo `mapa/index.html` como variables CSS, ajuste de tamaño de letra en la configuración, layout adaptable de 360 px a escritorio.
 - [ ] **H0-5 · Publicación en GitHub Pages.** Workflow de GitHub Actions que, en cada fusión a `main`, ejecuta `npm run check`, construye y publica con `actions/upload-pages-artifact` + `actions/deploy-pages`.
   - Acepta: la app se abre en `https://<usuario>.github.io/AprenderMatematicas/`, también entrando directamente por un enlace interno (`…/#/…`). Requiere el repositorio público y Pages configurado con «GitHub Actions» como origen.
+- [x] **H0-6 · Comando `/estado`.** `scripts/estado.mjs` lee el backlog de `origin/main` y los PR abiertos; el skill `estado` lo presenta en Claude Code y en Codex.
+  - Acepta: muestra la próxima acción, el avance por hito, los PR abiertos y los pendientes del usuario; avisa si algo no se pudo consultar.
 
 ## Hito 1: el mapa dentro de la app
 

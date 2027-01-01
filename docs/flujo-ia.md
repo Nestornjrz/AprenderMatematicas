@@ -25,6 +25,14 @@ No es una regla rígida: los dos pueden hacer de todo. Lo importante es no tener
 5. **Tú pruebas** la vista previa: ¿se entiende?, ¿es cómodo?, ¿funciona en los dos idiomas?
 6. Fusionas el PR a `main` y marcas la tarea como hecha en el backlog.
 
+## Saber en qué punto está el proyecto
+
+Escribe `/estado` en Claude Code, o pide a Codex que use el skill `estado`. Muestra la próxima acción, el avance por hito, los PR abiertos y tus pendientes, leídos de `main` y de GitHub.
+
+Para verlo sin ningún agente: `node scripts/estado.mjs`.
+
+El script lee el formato de `docs/backlog.md`: conserva los títulos `## Hito N: …` y las líneas `- [ ] **H0-1 · Título.**`, y pon el identificador entre paréntesis en el título del commit y del PR, por ejemplo `(H0-1)`.
+
 ## Reglas de convivencia
 
 - `main` siempre funciona. Nunca se trabaja directamente sobre `main` (conviene activar la protección de rama en GitHub).
