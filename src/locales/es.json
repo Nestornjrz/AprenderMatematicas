@@ -2,5 +2,9 @@
   "app": {
     "title": "Aprender Matemáticas",
     "tagline": "De los números a la matemática de la estadística y la inteligencia artificial, paso a paso."
+  },
+  "language": {
+    "other": "English",
+    "switchToOther": "Switch to English"
   }
 }
