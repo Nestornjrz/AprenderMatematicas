@@ -93,7 +93,7 @@ docs/
 - **Currículo:** la estructura (`curriculum/ruta.json`) no tiene texto; los textos están en `curriculum/textos/<idioma>.json` con las mismas claves. Añadir un idioma = añadir un archivo.
 - **Lecciones:** un MDX por idioma (`es.mdx`, `en.mdx`) que comparten los mismos componentes interactivos y los mismos ejercicios.
 - **Ejercicios:** los textos visibles son objetos `{ es: '…', en: '…' }`; un test falla si falta algún idioma.
-- **Botón de idioma** siempre visible en la cabecera. Al pulsarlo: cambia todo al instante, **sin recargar**, en la misma pantalla y sin perder lo que el usuario estaba escribiendo. La preferencia se guarda; la primera vez se deduce del navegador.
+- **Botón de idioma** siempre visible en la cabecera. Al pulsarlo: cambia todo al instante, **sin recargar**, en la misma pantalla y sin perder lo que el usuario estaba escribiendo. La preferencia se guarda; la primera vez se deduce del navegador (inglés si no es ninguno de los dos). Hasta que exista IndexedDB (H1-3) se guarda en `localStorage`, en `aprender-matematicas:lang`.
 - Números con el formato de cada idioma (`Intl.NumberFormat`: 0,5 en español y 0.5 en inglés) y el corrector acepta ambos separadores decimales.
 - Las fórmulas son universales, pero la notación que cambia entre idiomas se traduce (por ejemplo, `sen x` / `sin x`).
 
