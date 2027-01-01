@@ -1,6 +1,6 @@
 # Backlog
 
-Tareas ordenadas. Cada una es un PR. Marca `[x]` al fusionarla. Los criterios de aceptación se suman siempre a la «definición de terminado» de `AGENTS.md`.
+Tareas ordenadas. Cada una es un PR. Márcala `[x]` en su propio PR: contará como hecha al fusionarlo. Los criterios de aceptación se suman siempre a la «definición de terminado» de `AGENTS.md`.
 
 Estrategia: primero una **fase completa y excelente** (Fase 1, Números y lógica) de principio a fin, y solo después ampliar el contenido. Así validas el método aprendiendo de verdad antes de invertir en las demás fases.
 
@@ -9,13 +9,13 @@ Estrategia: primero una **fase completa y excelente** (Fase 1, Números y lógic
 Lo que depende de ti y no es una tarea de código. `/estado` muestra los que sigan abiertos.
 
 - [ ] **Conectar Codex al repositorio.** Para que pueda abrir y revisar PR (`docs/flujo-ia.md`, «Preparación única»).
-- [ ] **Proteger la rama `main` en GitHub.** Mejor después de H0-2, para exigir también que pasen las pruebas.
+- [ ] **Proteger la rama `main` en GitHub.** Exigir PR y que pase la comprobación `check`.
 
 ## Hito 0: base del proyecto
 
-- [ ] **H0-1 · Andamiaje.** Vite + React + TypeScript strict, React Router con `createHashRouter`, CSS Modules, ESLint, Prettier, Vitest, Playwright y los scripts `dev`, `build`, `preview`, `test`, `e2e`, `lint` y `check` (este último incluye `node scripts/validar-ruta.mjs`). `base: '/AprenderMatematicas/'` en `vite.config.ts`.
+- [x] **H0-1 · Andamiaje.** Vite + React + TypeScript strict, React Router con `createHashRouter`, CSS Modules, ESLint, Prettier, Vitest, Playwright y los scripts `dev`, `build`, `preview`, `test`, `e2e`, `lint` y `check` (este último incluye `node scripts/validar-ruta.mjs`). `base: '/AprenderMatematicas/'` en `vite.config.ts`.
   - Acepta: `npm run check` pasa en un proyecto vacío; `npm run build && npm run preview` sirve la app bajo `/AprenderMatematicas/`; los comandos se documentan en `AGENTS.md`.
-- [ ] **H0-2 · Integración continua.** GitHub Actions ejecuta `npm run check` y `npm run e2e` en cada PR.
+- [x] **H0-2 · Integración continua.** GitHub Actions ejecuta `npm run check` (que ya incluye `npm run e2e`) en cada PR.
 - [ ] **H0-3 · Idiomas.** react-i18next con `es` y `en`, botón de idioma en la cabecera, preferencia guardada, regla de lint que prohíbe texto literal en JSX.
   - Acepta: un test e2e cambia de idioma con un clic y comprueba que la pantalla cambia sin recargar.
 - [ ] **H0-4 · Diseño base.** Tipografía (texto ≥ 18 px), colores claro/oscuro tomados del prototipo `mapa/index.html` como variables CSS, ajuste de tamaño de letra en la configuración, layout adaptable de 360 px a escritorio.

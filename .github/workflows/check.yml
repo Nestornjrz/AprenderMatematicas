@@ -1,0 +1,38 @@
+# Comprueba cada PR con lo mismo que se ejecuta en local: npm run check (incluye las pruebas e2e).
+name: Comprobación
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Un commit nuevo en el mismo PR cancela la comprobación anterior.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # El nombre "check" es el que se exige en la protección de la rama main.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run check
+      - name: Guardar las trazas de las pruebas que fallaron
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-trazas
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
