@@ -1,11 +1,75 @@
+/* Colours from the prototype (mapa/index.html). contrast.test.ts checks them against WCAG AA.
+   On --sea, use --brown and --magenta only for large text and borders. */
 :root {
   color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  /* 18px with default browser settings; still follows the user's own font size. */
-  font-size: 112.5%;
-  line-height: 1.6;
+  --sea: #bfe3ee;
+  --land: #fbfbf2;
+  --card: #ffffff;
+  --ink: #13242e;
+  --soft: #4f626b;
+  --brown: #a8551b;
+  --magenta: #d6127e;
+  --on-magenta: #ffffff;
+  --rule: #ddd6bc;
+
+  /* 18px with default browser settings; still follows the user's own font size.
+     --font-scale is the size chosen in the settings page. */
+  font-size: calc(112.5% * var(--font-scale, 1));
+  font-family: 'Overpass Variable', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sea: #0d1c24;
+    --land: #142a33;
+    --card: #1b3540;
+    --ink: #e4eef1;
+    --soft: #9fb3bb;
+    --brown: #e39a5e;
+    --magenta: #ff66ae;
+    --on-magenta: #13242e;
+    --rule: #2b4551;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--sea);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

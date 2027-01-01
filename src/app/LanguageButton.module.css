@@ -2,11 +2,9 @@
   min-width: 44px;
   min-height: 44px;
   padding-inline: 1rem;
-  border: 2px solid currentColor;
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  background: var(--land);
   font-weight: 700;
   cursor: pointer;
 }

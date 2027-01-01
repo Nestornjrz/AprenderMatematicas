@@ -1,10 +1,24 @@
 {
   "app": {
-    "title": "Learn Mathematics",
-    "tagline": "From numbers to the mathematics of statistics and artificial intelligence, step by step."
+    "title": "Learn Mathematics"
+  },
+  "home": {
+    "title": "From numbers to artificial intelligence",
+    "intro": "Move at your own pace, step by step: each topic builds on what you have already mastered."
   },
   "language": {
     "other": "Español",
     "switchToOther": "Cambiar a español"
+  },
+  "settings": {
+    "title": "Settings",
+    "fontSize": {
+      "title": "Text size",
+      "normal": "Normal",
+      "large": "Large",
+      "larger": "Very large",
+      "largest": "Maximum",
+      "sample": "This is how text will look throughout the app."
+    }
   }
 }

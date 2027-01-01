@@ -20,6 +20,7 @@ Aplicación web instalable (PWA) hecha con **React + TypeScript**, publicada en 
 | Base | **Vite + React + TypeScript** (strict) | Estándar, rápido, el ecosistema que mejor conocen Claude y Codex. Genera archivos estáticos para Pages. |
 | Navegación | **React Router** con `createHashRouter` | GitHub Pages no reescribe rutas: con `#/…` cualquier enlace funciona, incluso el primero. |
 | Estilos | **CSS Modules** + variables CSS | Sin dependencias extra; los colores y los temas claro/oscuro salen del prototipo `mapa/index.html`. |
+| Tipografía | **Overpass** (`@fontsource-variable/overpass`) | La del prototipo, incluida en la app: funciona sin conexión y no pide nada a los servidores de Google. |
 | Idiomas | **react-i18next** + `eslint-plugin-i18next` | Cambio de idioma instantáneo; el lint impide dejar textos sin traducir en el código. |
 | Fórmulas | **KaTeX** | Renderiza LaTeX rápido y nítido. |
 | Escribir matemáticas | **MathLive** | Teclado matemático en pantalla; cómodo en tableta y móvil. |
@@ -80,6 +81,7 @@ src/
     progress/               estado de dominio, estadísticas, exportar/importar
   components/               componentes compartidos (Formula, Graph, MathInput…)
   i18n/                     configuración de i18next
+  settings/                 ajustes del usuario (tamaño de letra)
   locales/es.json, en.json  textos de la interfaz
   lib/                      utilidades puras (grading, scheduling, curriculum)
 public/                     iconos de la PWA, apple-touch-icon
@@ -93,7 +95,7 @@ docs/
 - **Currículo:** la estructura (`curriculum/ruta.json`) no tiene texto; los textos están en `curriculum/textos/<idioma>.json` con las mismas claves. Añadir un idioma = añadir un archivo.
 - **Lecciones:** un MDX por idioma (`es.mdx`, `en.mdx`) que comparten los mismos componentes interactivos y los mismos ejercicios.
 - **Ejercicios:** los textos visibles son objetos `{ es: '…', en: '…' }`; un test falla si falta algún idioma.
-- **Botón de idioma** siempre visible en la cabecera. Al pulsarlo: cambia todo al instante, **sin recargar**, en la misma pantalla y sin perder lo que el usuario estaba escribiendo. La preferencia se guarda; la primera vez se deduce del navegador (inglés si no es ninguno de los dos). Hasta que exista IndexedDB (H1-3) se guarda en `localStorage`, en `aprender-matematicas:lang`.
+- **Botón de idioma** siempre visible en la cabecera. Al pulsarlo: cambia todo al instante, **sin recargar**, en la misma pantalla y sin perder lo que el usuario estaba escribiendo. La preferencia se guarda; la primera vez se deduce del navegador (inglés si no es ninguno de los dos). Hasta que exista IndexedDB (H1-3), esta y las demás preferencias se guardan en `localStorage` (`src/lib/storage.ts`).
 - Números con el formato de cada idioma (`Intl.NumberFormat`: 0,5 en español y 0.5 en inglés) y el corrector acepta ambos separadores decimales.
 - Las fórmulas son universales, pero la notación que cambia entre idiomas se traduce (por ejemplo, `sen x` / `sin x`).
 

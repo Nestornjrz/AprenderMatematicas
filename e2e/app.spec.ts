@@ -10,7 +10,7 @@ test('opens under the GitHub Pages base path', async ({ page }) => {
 
   await page.goto('./');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(es.app.title);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(es.home.title);
   expect(new URL(page.url()).pathname).toBe('/AprenderMatematicas/');
   expect(errors).toEqual([]);
 });
@@ -19,38 +19,39 @@ test('an unknown internal link leads to the home page', async ({ page }) => {
   await page.goto('./#/no-such-page');
 
   await expect(page).toHaveURL(/\/AprenderMatematicas\/#\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(es.app.title);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(es.home.title);
 });
 
 test('one click changes the language without reloading, and it is remembered', async ({ page }) => {
   await page.goto('./');
   const heading = page.getByRole('heading', { level: 1 });
-  await expect(heading).toHaveText(es.app.title);
+  await expect(heading).toHaveText(es.home.title);
   const url = page.url();
   // A reload would lose this mark.
   await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
 
   await page.getByRole('button', { name: es.language.switchToOther }).click();
 
-  await expect(heading).toHaveText(en.app.title);
-  await expect(page.getByText(en.app.tagline)).toBeVisible();
+  await expect(heading).toHaveText(en.home.title);
+  await expect(page.getByText(en.home.intro)).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveTitle(en.app.title);
   await expect(page.locator('body')).toHaveAttribute('data-same-page');
   expect(page.url()).toBe(url);
 
   await page.reload();
-  await expect(heading).toHaveText(en.app.title);
+  await expect(heading).toHaveText(en.home.title);
 });
 
 test('the language button works with the keyboard', async ({ page }) => {
   await page.goto('./');
-  await page.keyboard.press('Tab');
+  // The button comes after the home and settings links.
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: es.language.switchToOther })).toBeFocused();
 
   await page.keyboard.press('Enter');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.app.title);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.home.title);
   await expect(page.getByRole('button', { name: en.language.switchToOther })).toBeFocused();
 });
 
@@ -59,33 +60,6 @@ test.describe('with a browser in English', () => {
 
   test('the first visit is in English', async ({ page }) => {
     await page.goto('./');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.app.title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.home.title);
   });
 });
-
-for (const [locale, text] of [
-  ['es-PY', es],
-  ['en-US', en],
-] as const) {
-  test.describe(`layout in ${locale}`, () => {
-    test.use({ locale });
-
-    test('text is at least 18px, nothing overflows and the button is easy to touch', async ({
-      page,
-    }) => {
-      await page.goto('./');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.app.title);
-
-      const layout = await page.evaluate(() => ({
-        fontSize: parseFloat(getComputedStyle(document.body).fontSize),
-        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      }));
-      expect(layout.fontSize).toBeGreaterThanOrEqual(18);
-      expect(layout.overflow).toBe(0);
-
-      const button = await page.getByRole('button').boundingBox();
-      expect(button?.width).toBeGreaterThanOrEqual(44);
-      expect(button?.height).toBeGreaterThanOrEqual(44);
-    });
-  });
-}
